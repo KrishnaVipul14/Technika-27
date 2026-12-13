@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   memo,
   useCallback,
@@ -38,19 +37,35 @@ import {
   type EventCategory,
   type EventData,
 } from "@/lib/events-data";
-import { spellBurst } from "@/components/spell-burst";
 import {
   FlameProvider,
   GobletBackdrop,
   GobletChalice,
-  type FlameMood,
 } from "./goblet-backdrop";
 import styles from "./events-experience.module.css";
+import { INPUT_LIMITS, cleanTyping } from "@/lib/input-safety";
+
+
+function EventRegistration({ event }: { event: EventData }) {
+  if (!event.externalRegistrationUrl) return <span>Registrations not opened</span>;
+
+  return (
+    <a
+      href={event.externalRegistrationUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={styles.registerLink}
+      aria-label={`Register for ${event.name}`}
+    >
+      Register
+      <span className={styles.seal} aria-hidden="true">
+        <Flame size={19} />
+      </span>
+    </a>
+  );
+}
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-
-/** While a Cast / Register control is hovered the flame leaves its cycle and surges pink. */
-const CAST_FLARE: FlameMood = { tone: "pink", erupting: true, variant: 1 };
 
 const CATEGORY_ICON: Record<EventCategory, typeof Cpu> = {
   Technical: Cpu,
@@ -95,17 +110,14 @@ function trackCardLight(e: PointerEvent<HTMLElement>) {
 
 /* ──────────────────────────────────────────────────────────────────
    One trial = one dark aged-vellum scroll the Goblet has spat out.
-   The Register action is a wax seal in the active house's colour.
    ────────────────────────────────────────────────────────────────── */
 
 const EventScroll = memo(function EventScroll({
   ev,
   onBrief,
-  onFlare,
 }: {
   ev: EventData;
   onBrief: (ev: EventData) => void;
-  onFlare: (on: boolean) => void;
 }) {
   const Icon = CATEGORY_ICON[ev.category];
   const seed = useMemo(() => seedOf(ev.slug), [ev.slug]);
@@ -178,26 +190,7 @@ const EventScroll = memo(function EventScroll({
             Read brief
           </button>
 
-          <Link
-            href={`/events/register?event=${ev.slug}`}
-            className={styles.registerLink}
-            aria-label={`Register for ${ev.name}`}
-            onMouseEnter={() => onFlare(true)}
-            onMouseLeave={() => onFlare(false)}
-            onFocus={() => onFlare(true)}
-            onBlur={() => onFlare(false)}
-            onTouchStart={() => onFlare(true)}
-            onTouchEnd={() => onFlare(false)}
-            onClick={(e) => {
-              onFlare(true);
-              spellBurst(e);
-            }}
-          >
-            Register
-            <span className={styles.seal} aria-hidden="true">
-              <Flame size={19} />
-            </span>
-          </Link>
+          <EventRegistration event={ev} />
         </div>
       </div>
     </article>
@@ -212,12 +205,10 @@ function BriefScroll({
   ev,
   reduced,
   onClose,
-  onFlare,
 }: {
   ev: EventData;
   reduced: boolean;
   onClose: () => void;
-  onFlare: (on: boolean) => void;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -325,11 +316,17 @@ function BriefScroll({
               <div className={styles.briefFact}>
                 <dt>
                   <CalendarDays size={15} aria-hidden="true" />
-                  Slot
+                  Date
                 </dt>
-                <dd>{ev.time !== "TBD" ? ev.time : ev.date}</dd>
+                <dd>{ev.date === "TBD" ? "To be announced" : ev.date}</dd>
+              </div>
+              <div className={styles.briefFact}>
+                <dt>Time</dt>
+                <dd>{ev.time === "TBD" ? "To be announced" : ev.time}</dd>
               </div>
             </dl>
+
+            {ev.requirements && <p className={styles.briefText}>{ev.requirements}</p>}
 
             <h3 className={styles.highlightsTitle}>Highlights</h3>
             <ul className={styles.highlights}>
@@ -339,20 +336,7 @@ function BriefScroll({
             </ul>
 
             <div className={styles.briefActions}>
-              <Link
-                href={`/events/register?event=${ev.slug}`}
-                className={styles.registerLink}
-                onMouseEnter={() => onFlare(true)}
-                onMouseLeave={() => onFlare(false)}
-                onFocus={() => onFlare(true)}
-                onBlur={() => onFlare(false)}
-                onClick={() => onFlare(true)}
-              >
-                Register for this trial
-                <span className={styles.seal} aria-hidden="true">
-                  <Flame size={19} />
-                </span>
-              </Link>
+              <EventRegistration event={ev} />
             </div>
           </div>
         </div>
@@ -380,7 +364,6 @@ export function EventsExperience() {
   );
   const [query, setQuery] = useState("");
   const [selectedEvent, setSelectedEvent] = useState<EventData | null>(null);
-  const [pinkFlare, setPinkFlare] = useState(false);
   const briefTrigger = useRef<HTMLElement | null>(null);
 
   const filteredEvents = useMemo(() => {
@@ -414,7 +397,6 @@ export function EventsExperience() {
     briefTrigger.current?.focus();
   }, []);
 
-  const setFlare = useCallback((on: boolean) => setPinkFlare(on), []);
 
   const isFiltered = category !== "All" || query.trim() !== "";
   const clearFilters = () => {
@@ -429,7 +411,7 @@ export function EventsExperience() {
       data-theme={themeAttributeForHouse(activeHouse)}
       data-house={activeHouse}
     >
-      <FlameProvider override={pinkFlare ? CAST_FLARE : null}>
+      <FlameProvider>
         <GobletBackdrop />
 
         <main className={styles.main}>
@@ -443,39 +425,20 @@ export function EventsExperience() {
             >
               <h1
                 id="events-title"
-                className={`font-harryp ${styles.title} ${pinkFlare ? styles.titleFlare : ""}`}
+                className={`font-harryp ${styles.title}`}
               >
                 The Goblet of Trials
               </h1>
 
               <p className={styles.lede}>
-                Technika &rsquo;27 opens {stats.total} trials in engineering,
-                the arts and the arena at BIT Patna. Step over the Age Line,
-                choose one, and cast your name.{" "}
+                Explore {stats.total} Technika &rsquo;27 events in engineering,
+                the arts and the arena at BIT Patna.{" "}
                 <span className={styles.ledeSeal}>
                   Every scroll below is sealed in the colours of {theme.name}.
                 </span>
               </p>
 
-              <div className={styles.ctaRow}>
-                <Link
-                  href="/events/register"
-                  className={`text-brand-on ${styles.cta}`}
-                  onMouseEnter={() => setFlare(true)}
-                  onMouseLeave={() => setFlare(false)}
-                  onFocus={() => setFlare(true)}
-                  onBlur={() => setFlare(false)}
-                  onTouchStart={() => setFlare(true)}
-                  onTouchEnd={() => setFlare(false)}
-                  onClick={(e) => {
-                    setFlare(true);
-                    spellBurst(e);
-                  }}
-                >
-                  <Flame size={18} aria-hidden="true" />
-                  Cast Name Into Goblet
-                </Link>
-              </div>
+
             </motion.div>
 
             <div className={styles.heroStage}>
@@ -501,7 +464,8 @@ export function EventsExperience() {
                 <input
                   type="search"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => setQuery(cleanTyping(e.target.value, INPUT_LIMITS.search))}
+                  maxLength={INPUT_LIMITS.search}
                   placeholder="Search by name, venue or discipline"
                   aria-label="Search trials"
                   className={styles.searchInput}
@@ -604,7 +568,6 @@ export function EventsExperience() {
                   <EventScroll
                     ev={ev}
                     onBrief={openBrief}
-                    onFlare={setFlare}
                   />
                 </li>
               ))}
@@ -619,7 +582,6 @@ export function EventsExperience() {
               ev={selectedEvent}
               reduced={reduced}
               onClose={closeBrief}
-              onFlare={setFlare}
             />
           )}
         </AnimatePresence>

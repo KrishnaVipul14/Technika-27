@@ -27,20 +27,20 @@ export const NAV_ROUTES: NavRoute[] = [
         description: "Competitions and shows",
       },
       {
-        label: "Merchandise",
-        href: "/merchandise",
-        description: "The festival collection",
-      },
-      {
-        label: "Accommodation",
-        href: "/accommodation",
-        description: "Stays and delegate kit",
+        label: "Registration overview",
+        href: "/registrations",
+        description: "Alumni and event registration",
       },
     ],
   },
   {
     label: "Members",
     children: [
+      {
+        label: "Members directory",
+        href: "/members",
+        description: "Organisers and developers",
+      },
       {
         label: "Core team",
         href: "/core",
@@ -57,14 +57,14 @@ export const NAV_ROUTES: NavRoute[] = [
     label: "Alumni",
     href: "/alumni",
   },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 /** Right-hand side buttons. Change the hrefs/labels here. */
 export const NAV_ACTIONS = {
   commonRoom: { label: "Common Room", href: "/common-room" },
   signInHref: "/login?next=%2Fcommon-room",
-  register: { label: "Register now", href: "/register" },
+  register: { label: "Create account", href: "/register" },
   /** Where the signed-in user's profile button goes */
   profileHref: "/dashboard",
 };

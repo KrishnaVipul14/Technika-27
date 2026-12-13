@@ -1,3 +1,4 @@
+import { festivalContact } from "@/lib/festival-contact";
 import Link from "next/link";
 import { BreadcrumbsSchema } from "@/components/structured-data";
 import { Divider, Eyebrow } from "@/components/ornaments";
@@ -23,7 +24,7 @@ export default function PrivacyPolicyPage() {
           </p>
         </section>
         <article className="legal-card parchment-sheet">
-          <p className="legal-updated">Last updated: November 26, 2026</p>
+          <p className="legal-updated">Last updated: December 11, 2026</p>
 
           <h2>Introduction</h2>
           <p>
@@ -117,6 +118,11 @@ export default function PrivacyPolicyPage() {
             </li>
           </ul>
 
+          <p>
+            The Razorpay merchant for Technika ’27 is <strong>{festivalContact.merchantName}</strong>.
+            We use payment references to verify transactions and respond to payment enquiries.
+          </p>
+
           <h2>Data Retention</h2>
           <p>
             We retain your personal information for as long as necessary to
@@ -202,7 +208,7 @@ export default function PrivacyPolicyPage() {
           <ul style={{ marginLeft: "20px", marginBottom: "16px" }}>
             <li>
               <strong>Email:</strong>{" "}
-              <Link href="/contact">Send a message via our contact form</Link>
+              <a href={`mailto:${festivalContact.email}`}>{festivalContact.email}</a>
             </li>
             <li>
               <strong>Address:</strong> Birla Institute of Technology, Patna,

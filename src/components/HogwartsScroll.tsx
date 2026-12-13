@@ -13,6 +13,7 @@
  */
 
 import Link from "next/link";
+import { festivalDays, festivalStats } from "@/lib/festival";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
@@ -48,7 +49,6 @@ import { houseThemes } from "@/lib/houses";
 import { spellBurst } from "@/components/spell-burst";
 import { RuneRing } from "./CastleScene";
 import {
-  CountUp,
   EASE,
   Parallax,
   Rise,
@@ -59,33 +59,10 @@ import {
 
 /* ───────────────────────── content ───────────────────────── */
 
-const TIMELINE_DAYS = [
-  {
-    day: "Day 0",
-    subtitle: "Arrival & Onboarding",
-    summary: "Check-in, welcome kits & guided campus walkthrough.",
-  },
-  {
-    day: "Day 1",
-    subtitle: "The Opening",
-    summary: "Grand inauguration, 24-hr hackathon & flagship expos.",
-  },
-  {
-    day: "Day 2",
-    subtitle: "The Arena",
-    summary: "Robotics, coding duels, e-sports & pro nights.",
-  },
-  {
-    day: "Day 3",
-    subtitle: "The Finale",
-    summary: "Grand finals, felicitations & closing pro show.",
-  },
-] as const;
-
 const EVENT_STATS = [
-  { value: 45, suffix: "+", label: "Events", icon: Trophy },
-  { value: 2000, suffix: "+", label: "Participants", icon: Users },
-  { value: 30, suffix: "+", label: "Colleges", icon: GraduationCap },
+  { value: festivalStats.events, label: "Events", icon: Trophy },
+  { value: festivalStats.participants, label: "Participants", icon: Users },
+  { value: festivalStats.colleges, label: "Colleges", icon: GraduationCap },
 ] as const;
 
 const BIT_PILLARS = [
@@ -350,11 +327,11 @@ function DayEntry({
   idx,
   fill,
 }: {
-  item: (typeof TIMELINE_DAYS)[number];
+  item: (typeof festivalDays)[number];
   idx: number;
   fill: MotionValue<number>;
 }) {
-  const t = (idx + 0.5) / TIMELINE_DAYS.length; // where along the spine this day sits
+  const t = (idx + 0.5) / festivalDays.length; // where along the spine this day sits
   const flame = useTransform(fill, [t - 0.07, t - 0.01], [0, 1]);
   const reveal = useTransform(fill, [t - 0.16, t - 0.03], [0, 1]);
   const opacity = useTransform(reveal, [0, 1], [0.42, 1]);
@@ -368,7 +345,7 @@ function DayEntry({
       >
         <div className="flex items-center justify-between gap-4">
           <p className="font-jakarta text-[11px] font-semibold uppercase tracking-[0.24em] text-fg-brand tabular-nums [text-shadow:0_1px_10px_rgba(0,0,0,0.75)]">
-            0{idx + 1} · {item.day}
+            0{idx + 1} · {item.date}
           </p>
           <span
             aria-hidden="true"
@@ -376,10 +353,10 @@ function DayEntry({
           />
         </div>
         <h3 className="mt-2 font-cinzel text-[1.25rem] font-medium tracking-[0.015em] text-[#f6f1e4] [text-shadow:0_2px_14px_rgba(0,0,0,0.85)] sm:text-[1.45rem]">
-          {item.subtitle}
+          {item.title}
         </h3>
         <p className="mt-1.5 max-w-md font-jakarta text-[14.5px] leading-[1.68] text-zinc-200/95 [text-shadow:0_1px_10px_rgba(0,0,0,0.85)] sm:text-[15px]">
-          {item.summary}
+          {item.preview} Session dates to be announced.
         </p>
       </motion.div>
     </li>
@@ -409,7 +386,7 @@ function TimelineChapter() {
         <div className="relative lg:sticky lg:top-32 lg:self-start">
           <Kicker label="I · The Chronicle" />
           <h2>
-            <WordsReveal text="Four days of Technika," className={H2_PRIMARY} />
+            <WordsReveal text="Three days of Technika," className={H2_PRIMARY} />
             <WordsReveal
               text="from arrival to finale."
               className={H2_ACCENT}
@@ -418,13 +395,12 @@ function TimelineChapter() {
           </h2>
           <Rise delay={0.35} className="mt-6 max-w-md">
             <p className={BODY}>
-              Check in on Day 0, watch the castle open on Day 1, take on the
-              arena on Day 2 and close the festival at the finale on Day 3.
+              The festival runs from 15–17 January 2027. Session dates and times are to be announced.
             </p>
           </Rise>
           <Rise delay={0.45} className="mt-8">
             <Link href="/timeline" className={LINK}>
-              Full schedule <ArrowUpRight size={13} />
+              Programme <ArrowUpRight size={13} />
             </Link>
           </Rise>
         </div>
@@ -440,8 +416,8 @@ function TimelineChapter() {
             />
           </div>
           <ol className="relative space-y-7 sm:space-y-10">
-            {TIMELINE_DAYS.map((d, i) => (
-              <DayEntry key={d.day} item={d} idx={i} fill={fill} />
+            {festivalDays.map((d, i) => (
+              <DayEntry key={d.date} item={d} idx={i} fill={fill} />
             ))}
           </ol>
         </div>
@@ -454,13 +430,11 @@ function TimelineChapter() {
 
 function StatRow({
   value,
-  suffix,
   label,
   Icon,
   i,
 }: {
-  value: number;
-  suffix: string;
+  value: string;
   label: string;
   Icon: (typeof EVENT_STATS)[number]["icon"];
   i: number;
@@ -470,11 +444,9 @@ function StatRow({
       <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-transparent text-fg-brand shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
         <Icon size={19} aria-hidden="true" />
       </span>
-      <CountUp
-        to={value}
-        suffix={suffix}
-        className="font-cinzel text-4xl font-semibold leading-none tracking-[0.02em] text-fg-brand tabular-nums [text-shadow:0_2px_16px_rgba(0,0,0,0.75)] sm:text-[3.1rem]"
-      />
+      <span className="font-cinzel text-4xl font-semibold leading-none tracking-[0.02em] text-fg-brand tabular-nums [text-shadow:0_2px_16px_rgba(0,0,0,0.75)] sm:text-[3.1rem]">
+        {value}
+      </span>
       <span className="font-jakarta ml-auto text-[11px] font-semibold uppercase tracking-[0.24em] text-zinc-200 [text-shadow:0_1px_10px_rgba(0,0,0,0.85)]">
         {label}
       </span>
@@ -534,11 +506,10 @@ function AboutChapter() {
         <Parallax distance={-34}>
           <div className={`${GLASS} p-7 sm:p-10`}>
             <Hairline />
-            {EVENT_STATS.map(({ value, suffix, label, icon }, i) => (
+            {EVENT_STATS.map(({ value, label, icon }, i) => (
               <StatRow
                 key={label}
                 value={value}
-                suffix={suffix}
                 label={label}
                 Icon={icon}
                 i={i}
@@ -644,7 +615,7 @@ function FinaleChapter() {
   const { house, setHouse } = useHouse();
   const isSignedIn = Boolean(user);
   const assignedHouse = isSignedIn && house !== "default" ? house : null;
-  const registerHref = isSignedIn ? "/events" : "/register";
+  const registerHref = "/registrations";
 
   const pick = (h: (typeof HOUSES)[number]) => {
     // Only allow frontend theme preview when signed out; never persist to backend
@@ -785,7 +756,7 @@ function FinaleChapter() {
               className={`${CTA_BASE} hs-cta--gold bg-brand text-brand-on hover:bg-brand-hover active:bg-brand-active`}
             >
               <WandIcon />
-              <span>Register Now</span>
+              <span>Registrations</span>
               <span aria-hidden="true" className="hs-sparks">
                 <i />
                 <i />

@@ -1,5 +1,6 @@
 "use client";
 
+import { INPUT_LIMITS, cleanTyping } from "@/lib/input-safety";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -193,7 +194,8 @@ function MapHeader({
             id="marauders-search"
             type="search"
             value={query}
-            onChange={(event) => onQueryChange(event.target.value)}
+            onChange={(event) => onQueryChange(cleanTyping(event.target.value, INPUT_LIMITS.search))}
+            maxLength={INPUT_LIMITS.search}
             placeholder="Search events, ideas, or regions"
           />
           {query && <button type="button" aria-label="Clear event search" onClick={() => onQueryChange("")}><X size={14} /></button>}
@@ -515,14 +517,18 @@ function EventDetailPanel({
       <dl className="map-detail-facts">
         <div><dt><MapPin size={14} /> Venue</dt><dd>Venue to be announced<small>Illustrative region: {venue.label}. {venue.note}</small></dd></div>
         <div><dt><CalendarDays size={14} /> Schedule</dt><dd>{formatSchedule(event)}<small>Final timings will appear when published.</small></dd></div>
-        <div><dt><Info size={14} /> Registration</dt><dd>{event.registrationUrl ? "Registration available" : "Details to be announced"}<small>{event.registrationUrl ? "Use the official registration destination below." : "No registration destination has been supplied."}</small></dd></div>
+        <div>
+          <dt><Info size={14} /> Registration</dt>
+          <dd>{event.registrationUrl ? (
+            <a href={event.registrationUrl} target="_blank" rel="noopener noreferrer" className="underline">Register</a>
+          ) : "Registrations not opened"}</dd>
+        </div>
       </dl>
       <div className="map-detail-actions">
         <button className={`button map-detail-save ${bookmarked ? "saved" : ""}`} type="button" onClick={() => onToggleBookmark(event.id)}>
           {bookmarked ? <BookmarkCheck size={14} /> : <Bookmark size={14} />} {bookmarked ? "Saved to itinerary" : "Save event"}
         </button>
         <button className="button button-glass" type="button" onClick={() => onRevealPath(venue.id)}><Route size={14} /> Reveal My Path</button>
-        {event.registrationUrl ? <a className="button button-gold" href={event.registrationUrl} target="_blank" rel="noreferrer">Register <ArrowUpRight size={14} /></a> : <span className="map-unavailable-action">Registration link to be announced</span>}
       </div>
       <div className="map-detail-event-switcher" aria-label={`More events in ${venue.label}`}>
         <span>Also filed at this region</span>

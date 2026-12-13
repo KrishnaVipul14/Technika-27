@@ -3,7 +3,7 @@ import { createPrivateMetadata } from "@/lib/seo";
 
 export const metadata = createPrivateMetadata(
   "The Sorting Ceremony",
-  "Discover your place in the Technika 2K26 wizarding world.",
+  "Discover your place in the Technika 2K27 wizarding world.",
   "/sorting",
 );
 

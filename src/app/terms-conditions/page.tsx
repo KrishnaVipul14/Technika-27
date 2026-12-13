@@ -1,3 +1,4 @@
+import { festivalContact } from "@/lib/festival-contact";
 import Link from "next/link";
 import { BreadcrumbsSchema } from "@/components/structured-data";
 import { Divider, Eyebrow } from "@/components/ornaments";
@@ -23,7 +24,7 @@ export default function TermsConditionsPage() {
           </p>
         </section>
         <article className="legal-card parchment-sheet">
-          <p className="legal-updated">Last updated: October 25, 2026</p>
+          <p className="legal-updated">Last updated: December 11, 2026</p>
 
           <h2>Acceptance of Terms</h2>
           <p>
@@ -85,12 +86,12 @@ export default function TermsConditionsPage() {
             this website.
           </p>
 
-          <h2>Refund Policy</h2>
+          <h2>Payments and Refunds</h2>
           <p>
-            Registration fees and payments are generally non-refundable unless
-            otherwise specified. In exceptional circumstances, refund requests
-            may be considered on a case-by-case basis at the discretion of the
-            organizing committee.
+            The Razorpay merchant for Technika ’27 is <strong>{festivalContact.merchantName}</strong>.
+            Completed registrations are non-refundable. See our{" "}
+            <Link href="/cancellation-refund-policy">Cancellation &amp; Refund Policy</Link>{" "}
+            for duplicate charges, failed debits, and support.
           </p>
 
           <h2>Changes to Terms</h2>

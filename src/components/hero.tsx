@@ -39,7 +39,7 @@ import { BookOpen } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { SnitchArtwork } from "./ornaments";
 import { useMagic } from "./experience";
-import { useAuth } from "./auth-provider";
+import { festival } from "@/lib/festival";
 import { HouseBanners } from "./house-banners";
 import ParticleLogo from "./ParticleLogo";
 import { useHouse } from "@/components/house-provider";
@@ -53,9 +53,6 @@ import { Depth, useScene } from "./home-motion";
 const FEST = {
   title: "TECHNIKA",
   tagline: "The annual techno-cultural festival",
-  from: "15",
-  to: "17",
-  monthYear: "JANUARY, 2026",
 };
 
 /* ───────────────────────── motion variants ───────────────────────── */
@@ -393,13 +390,12 @@ function LumosTitle({ text, ready }: { text: string; ready: boolean }) {
 export function Hero() {
   const track = useRef<HTMLDivElement>(null);
   const { house: activeHouse } = useHouse();
-  const { user } = useAuth();
   const router = useRouter();
   const { ready: shellReady } = useTechnikaShell();
   const { reduce } = useScene();
   const k = reduce ? 0 : 1;
   const house = activeHouse === "default" ? "hufflepuff" : activeHouse;
-  const registerHref = user ? "/events" : "/register";
+  const registerHref = "/registrations";
 
   // The hero is pinned for an extra stretch of scrolling; that stretch drives the cloud flight into the castle.
   const { scrollYProgress } = useScroll({
@@ -515,13 +511,13 @@ export function Hero() {
                       />
                       <p className="flex items-baseline gap-x-2.5 font-serif text-[13px] tracking-[0.16em] text-zinc-300 sm:gap-x-3.5 sm:text-lg lg:text-xl">
                         <span className="text-xl font-medium tracking-[0.08em] text-fg-brand sm:text-3xl lg:text-4xl">
-                          {FEST.from}
+                          {festival.start.slice(8, 10)}
                           <span className="mx-1.5 font-light text-zinc-500 sm:mx-2.5">
                             –
                           </span>
-                          {FEST.to}
+                          {festival.end.slice(8, 10)}
                         </span>
-                        <span className="uppercase">{FEST.monthYear}</span>
+                        <span className="uppercase">{festival.dateLabel.split(" ").slice(1).join(" ")}</span>
                       </p>
                       <span
                         aria-hidden="true"
@@ -559,7 +555,7 @@ export function Hero() {
                           className={`${CTA_BASE} hx-cta--gold bg-brand text-brand-on hover:bg-brand-hover active:bg-brand-active`}
                         >
                           <WandIcon />
-                          <span>Register Now</span>
+                          <span>Registrations</span>
                           <span aria-hidden="true" className="hx-sparks">
                             <i />
                             <i />

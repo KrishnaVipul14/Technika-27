@@ -1,25 +1,43 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 import type { User } from "@supabase/supabase-js";
 import { getSupabase } from "@/lib/supabase/client";
 import { isEmailConfirmed } from "@/lib/auth/session-state";
-import { houseFromValue } from "@/lib/houses";
+import { houseFromValue, type House } from "@/lib/houses";
 import { isBitMesraEmail } from "@/lib/bit-email";
 import { useHouse } from "./house-provider";
 import { assignHouseIfUnassigned } from "@/lib/assign-house";
+import { computeEntitlements, type Entitlements } from "@/lib/entitlements";
 
-const AuthContext = createContext<{ user: User | null; loading: boolean }>({
+type AuthContextValue = {
+  user: User | null;
+  loading: boolean;
+  /** `profiles.is_bit` (or the BIT email rule) for the signed-in user. */
+  isBit: boolean;
+  entitlements: Entitlements;
+};
+
+const AuthContext = createContext<AuthContextValue>({
   user: null,
   loading: true,
+  isBit: false,
+  entitlements: computeEntitlements(),
 });
 
 export const useAuth = () => useContext(AuthContext);
 
+/** Entitlements of the current visitor plus whether they are still resolving. */
+export const useEntitlements = () => {
+  const { entitlements, loading } = useContext(AuthContext);
+  return { ...entitlements, loading };
+};
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isBit, setIsBit] = useState(false);
   const { setHouse } = useHouse();
 
   useEffect(() => {
@@ -27,18 +45,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let requestId = 0;
     const client = getSupabase();
 
-    const resolveHouse = async (value: User | null) => {
-      if (!value) return "default" as const;
+    // Resolves the user's house and whether their profile marks them as BIT.
+    const resolveProfile = async (
+      value: User,
+    ): Promise<{ house: House; isBit: boolean }> => {
+      const computedIsBit = isBitMesraEmail(value.email);
+      const metadataHouse = (): House =>
+        houseFromValue(value.user_metadata?.house) || "default";
 
       // The profiles row is the source of truth. Metadata is retained only as
       // a compatibility fallback for older accounts that predate that row.
       if (client) {
-        const computedIsBit = isBitMesraEmail(value.email);
         const { data } = await client
           .from("profiles")
           .select("house, is_bit")
           .eq("id", value.id)
           .maybeSingle();
+        const isBit = computedIsBit || data?.is_bit === true;
 
         // Repair `is_bit` on verified BIT student emails even if an earlier row stored false
         if (computedIsBit && (!data || data.is_bit !== true)) {
@@ -70,16 +93,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
 
         const profileHouse = houseFromValue(data?.house);
-        if (profileHouse && profileHouse !== "default") return profileHouse;
+        if (profileHouse && profileHouse !== "default") return { house: profileHouse, isBit };
 
         // If no canonical house is assigned, assign one on first login
         const { house: assignedHouse } = await assignHouseIfUnassigned(
           value.id,
         );
-        if (assignedHouse && assignedHouse !== "default") return assignedHouse;
+        if (assignedHouse && assignedHouse !== "default") return { house: assignedHouse, isBit };
+        return { house: metadataHouse(), isBit };
       }
 
-      return houseFromValue(value.user_metadata?.house) || "default";
+      return { house: metadataHouse(), isBit: computedIsBit };
     };
 
     const apply = async (value: User | null) => {
@@ -88,17 +112,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const verifiedUser = isEmailConfirmed(value) ? value : null;
       setUser(verifiedUser);
       if (!verifiedUser) {
+        setIsBit(false);
         setHouse("default");
         setLoading(false);
         return;
       }
       setLoading(true);
-      const house = await resolveHouse(verifiedUser).catch(
-        () =>
-          houseFromValue(verifiedUser.user_metadata?.house) ||
-          ("default" as const),
-      );
+      const { house, isBit: resolvedIsBit } = await resolveProfile(
+        verifiedUser,
+      ).catch(() => ({
+        house: houseFromValue(verifiedUser.user_metadata?.house) || "default",
+        isBit: isBitMesraEmail(verifiedUser.email),
+      }));
       if (!active || currentRequest !== requestId) return;
+      setIsBit(resolvedIsBit);
       setHouse(house);
       setLoading(false);
     };
@@ -130,8 +157,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, [setHouse]);
 
+  const value = useMemo<AuthContextValue>(
+    () => ({
+      user,
+      loading,
+      isBit,
+      entitlements: computeEntitlements({
+        email: user?.email,
+        isBitFlag: isBit,
+      }),
+    }),
+    [user, loading, isBit],
+  );
+
   return (
-    <AuthContext.Provider value={{ user, loading }}>
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 interface Particle {
   x: number;
@@ -12,18 +12,22 @@ interface Particle {
   hue: number;
 }
 
+const subscribeResize = (listener: () => void) => {
+  window.addEventListener("resize", listener);
+  return () => window.removeEventListener("resize", listener);
+};
+
 export function CursorMagic() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particles = useRef<Particle[]>([]);
   const animationRef = useRef<number | undefined>(undefined);
   const lastSpawn = useRef(0);
-  const [enabled, setEnabled] = useState(false);
-
-  useEffect(() => {
-    // Only enable on desktop with mouse
-    const isDesktop = window.innerWidth >= 1024 && !('ontouchstart' in window);
-    setEnabled(isDesktop);
-  }, []);
+  // Only enable on desktop with a mouse; false during server rendering.
+  const enabled = useSyncExternalStore(
+    subscribeResize,
+    () => window.innerWidth >= 1024 && !("ontouchstart" in window),
+    () => false,
+  );
 
   useEffect(() => {
     if (!enabled) return;

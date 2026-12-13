@@ -1,8 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Mail, Send, AlertCircle, CheckCircle } from "lucide-react";
 import { getSupabase } from "@/lib/supabase/client";
+import {
+  INPUT_LIMITS,
+  cleanEmail,
+  cleanText,
+  cleanTyping,
+  cooldownRemaining,
+  honeypotProps,
+  isHoneypotFilled,
+  isValidEmail,
+  isValidName,
+  startCooldown,
+} from "@/lib/input-safety";
+
+const CATEGORIES = ["participation", "college-delegation", "partnership", "visit", "other"] as const;
+const MESSAGE_MIN = 10;
+const COOLDOWN_SECONDS = 60;
+const TYPING_LIMITS = {
+  name: INPUT_LIMITS.name,
+  email: INPUT_LIMITS.email,
+  category: 40,
+  message: INPUT_LIMITS.message,
+} as const;
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -21,6 +43,8 @@ export function ContactForm() {
     category: "",
     message: "",
   });
+  const resetTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -28,40 +52,69 @@ export function ContactForm() {
     >,
   ) => {
     const { name, value } = e.currentTarget;
+    if (!(name in TYPING_LIMITS)) return;
     if (error) setError("");
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const key = name as keyof typeof TYPING_LIMITS;
+    setFormData((prev) => ({
+      ...prev,
+      [key]: cleanTyping(value, TYPING_LIMITS[key], key === "message"),
+    }));
   };
 
-  const validateForm = (): boolean => {
-    if (!formData.name.trim()) {
+  /** Returns cleaned values, or null after setting an error message. */
+  const validateForm = () => {
+    const cleaned = {
+      name: cleanText(formData.name, { max: INPUT_LIMITS.name }),
+      email: cleanEmail(formData.email),
+      category: formData.category,
+      message: cleanText(formData.message, { max: INPUT_LIMITS.message, multiline: true }),
+    };
+    if (!isValidName(cleaned.name)) {
       setError("Please enter your name");
-      return false;
+      return null;
     }
-    if (!formData.email.trim()) {
+    if (!cleaned.email) {
       setError("Please enter your email");
-      return false;
+      return null;
     }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
+    if (!isValidEmail(cleaned.email)) {
       setError("Please enter a valid email address");
-      return false;
+      return null;
     }
-    if (!formData.category) {
+    if (!(CATEGORIES as readonly string[]).includes(cleaned.category)) {
       setError("Please select an enquiry category");
-      return false;
+      return null;
     }
-    if (!formData.message.trim()) {
-      setError("Please enter your message");
-      return false;
+    if (cleaned.message.length < MESSAGE_MIN) {
+      setError(
+        cleaned.message
+          ? `Please write a little more (at least ${MESSAGE_MIN} characters)`
+          : "Please enter your message",
+      );
+      return null;
     }
-    return true;
+    return cleaned;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (state === "submitting") return;
     setError("");
 
-    if (!validateForm()) return;
+    // Bots fill the hidden field: pretend success without storing anything.
+    if (isHoneypotFilled(e.currentTarget as HTMLFormElement)) {
+      setState("success");
+      return;
+    }
+
+    const wait = cooldownRemaining("contact", COOLDOWN_SECONDS);
+    if (wait > 0) {
+      setError(`Please wait ${wait}s before sending another message`);
+      return;
+    }
+
+    const cleaned = validateForm();
+    if (!cleaned) return;
 
     setState("submitting");
 
@@ -72,23 +125,24 @@ export function ContactForm() {
       const { error: insertError } = await client
         .from("contact_submissions")
         .insert({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          category: formData.category,
-          message: formData.message.trim(),
+          name: cleaned.name,
+          email: cleaned.email,
+          category: cleaned.category,
+          message: cleaned.message,
           created_at: new Date().toISOString(),
         });
 
       if (insertError) throw insertError;
 
+      startCooldown("contact");
       setState("success");
       setFormData({ name: "", email: "", category: "", message: "" });
 
-      setTimeout(() => setState("idle"), 4000);
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Failed to send message";
-      setError(message);
+      // Reset success state after 4 seconds
+      resetTimer.current = window.setTimeout(() => setState("idle"), 4000);
+    } catch {
+      // Never surface raw database errors to visitors.
+      setError("Failed to send message. Please try again in a moment.");
       setState("error");
     }
   };
@@ -140,6 +194,7 @@ export function ContactForm() {
         disabled={state === "submitting"}
         className="flex flex-col gap-4 border-none p-0"
       >
+        <input {...honeypotProps} defaultValue="" />
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
             <label htmlFor="contact-name" className={LABEL_CLS}>
@@ -152,6 +207,8 @@ export function ContactForm() {
               value={formData.name}
               onChange={handleChange}
               placeholder="As you would sign a letter"
+              autoComplete="name"
+              maxLength={INPUT_LIMITS.name}
               required
               className={FIELD_CLS}
             />
@@ -168,6 +225,8 @@ export function ContactForm() {
               value={formData.email}
               onChange={handleChange}
               placeholder="For our owl post reply"
+              autoComplete="email"
+              maxLength={INPUT_LIMITS.email}
               required
               className={FIELD_CLS}
             />
@@ -232,6 +291,8 @@ export function ContactForm() {
             onChange={handleChange}
             placeholder="Tell us what's on your mind..."
             rows={5}
+            minLength={MESSAGE_MIN}
+            maxLength={INPUT_LIMITS.message}
             required
             className={`${FIELD_CLS} resize-y`}
           />

@@ -11,11 +11,12 @@ import {
   RECOVERY_COOKIE_NAME,
 } from "@/lib/auth/session-state";
 import { createPrivateMetadata } from "@/lib/seo";
+import { safeUrlMessage } from "@/lib/input-safety";
 import { getServerSupabase } from "@/lib/supabase/server";
 
 export const metadata = createPrivateMetadata(
   "Reset Password — A New Castle Key",
-  "Recover your Technika 2K26 account or choose a new password after email verification.",
+  "Recover your Technika 2K27 account or choose a new password after email verification.",
   "/reset-password",
 );
 
@@ -65,9 +66,9 @@ export default async function ResetPasswordPage({
 
   const params = await searchParams;
   const error = Array.isArray(params.error) ? params.error[0] : params.error;
-  const message = Array.isArray(params.message)
-    ? params.message[0]
-    : params.message;
+  const message = safeUrlMessage(
+    Array.isArray(params.message) ? params.message[0] : params.message,
+  );
 
   return (
     <Suspense fallback={<SignupLoading />}>

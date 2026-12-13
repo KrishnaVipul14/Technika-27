@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Sparkles } from "lucide-react";
+import { festivalContact } from "@/lib/festival-contact";
 import { useHouse } from "@/components/house-provider";
 
 type FooterLinkItem = {
@@ -23,7 +24,7 @@ const NAV_COLUMNS: {
     links: [
       { href: "/timeline", label: "Programme chronicle" },
       { href: "/#timeline", label: "Festival preview" },
-      { href: "/#about", label: "Our story" },
+      { href: "/#about", label: "About Us" },
       { href: "/#campus", label: "BIT Patna" },
       { href: "/#sponsors", label: "Our sponsors" },
     ],
@@ -36,7 +37,6 @@ const NAV_COLUMNS: {
       { href: "/registrations", label: "Registrations" },
       { href: "/members", label: "The inner sanctum" },
       { href: "/delegate", label: "Delegate enclave" },
-      { href: "/accommodation", label: "Guest quarters" },
       { href: "/alumni", label: "Hall of legacies" },
       { href: "/login", label: "Your common room" },
     ],
@@ -44,8 +44,9 @@ const NAV_COLUMNS: {
 ];
 
 const LEGAL_PORTAL_LINKS: FooterLinkItem[] = [
-  { href: "/terms-conditions", label: "Terms & conditions" },
-  { href: "/privacy-policy", label: "Privacy policy" },
+  { href: "/terms-conditions", label: "Terms & Conditions" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/cancellation-refund-policy", label: "Cancellation & Refund Policy" },
   {
     href: "https://www.bitmesra.ac.in",
     label: "Explore BIT Mesra",
@@ -230,17 +231,15 @@ export function Footer() {
                       size={16}
                       className="mt-0.5 shrink-0 text-fg-brand"
                     />
-                    <span>
-                      BIT Patna, Near Patna Airport
-                      <br />
-                      Bihar, India · 800014
-                    </span>
+                    <span>{festivalContact.address}</span>
                   </p>
+                  <a className={linkClassName} href={`mailto:${festivalContact.email}`}>{festivalContact.email}</a>
+                  <a className={linkClassName} href={festivalContact.supportPhoneHref}>{festivalContact.supportPhone}</a>
 
                   <FooterActionLink
                     item={{
                       href: "/contact",
-                      label: "Send an owl",
+                      label: "Contact Us",
                       featured: true,
                     }}
                     className="font-orbiter group inline-flex w-fit items-center gap-1.5 rounded-full border border-brand/35 bg-brand-soft/60 px-3.5 py-1.5 text-[0.85rem] font-medium tracking-[0.02em] text-zinc-100 transition-all duration-200 hover:border-brand/70 hover:bg-brand-soft"
@@ -261,7 +260,8 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-8 text-xs tracking-[0.04em] text-zinc-500 sm:flex-row sm:items-center">
-          <span>© 2026 Technika · BIT Patna. Chapter complete.</span>
+          <span>© 2027 Technika · BIT Patna.</span>
+          <span>Razorpay merchant · {festivalContact.merchantName}</span>
           <span className="inline-flex items-center gap-1.5 text-zinc-400">
             Made of code.{" "}
             <i className="font-serif italic text-zinc-300">Powered by ideas.</i>

@@ -31,7 +31,7 @@ import "lenis/dist/lenis.css";
 import "./main.css";
 
 import { TechnikaShell } from "@/components/dynamic-loading/shell";
-import { ImmersiveEffects, ClickSparkle } from "@/components/immersive-effects";
+import { DeferredEffects } from "@/components/deferred-effects";
 
 const garamond = localFont({
   src: [
@@ -56,19 +56,19 @@ const handwriting = localFont({
   weight: "400 700",
 });
 const harryP = localFont({
-  src: "../../public/fonts/HarryP.ttf",
+  src: "../../public/fonts/HarryP.woff2",
   variable: "--font-harryp",
   display: "swap",
   weight: "400",
 });
 const tasaOrbiter = localFont({
-  src: "../../public/fonts/TASAOrbiter-Regular.ttf",
+  src: "../../public/fonts/TASAOrbiter-Regular.woff2",
   variable: "--font-tasa-orbiter",
   display: "swap",
   weight: "400",
 });
 const legendary = localFont({
-  src: "../../public/fonts/Legendary.ttf",
+  src: "../../public/fonts/Legendary.woff2",
   variable: "--font-legendary",
   display: "swap",
   weight: "400",
@@ -219,8 +219,7 @@ export default function RootLayout({
         />
       </head>
       <body className="theme-page transition-colors duration-500">
-        <ImmersiveEffects />
-        <ClickSparkle />
+        <DeferredEffects />
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

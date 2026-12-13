@@ -53,82 +53,28 @@ export const pageSeo = {
       "Explore 38 official Technika '27 competitions across Technical, Cultural, and Fun & Esports arenas at BIT Patna.",
     label: "Events",
   },
-  "/events/register": {
-    title: "Cast Your Name — Triwizard Trial Registration | Technika '27",
-    description:
-      "Register for Technical, Cultural, and Fun & Esports competitions at Technika '27, BIT Patna.",
-    label: "Register Trial",
-  },
-  "/technical": {
-    title: "Technical Chamber — Technika '27",
-    description:
-      "The technical event chamber for Technika '27 is being prepared. Official challenges, rules, and registration details will appear here when confirmed.",
-    label: "Technical",
-  },
-  "/cultural": {
-    title: "Cultural Chamber — Technika '27",
-    description:
-      "The cultural event chamber for Technika '27 is being prepared. Official programme information will appear here when confirmed.",
-    label: "Cultural",
-  },
-  "/art-craft": {
-    title: "Art & Craft Chamber — Technika '27",
-    description:
-      "The art and craft chamber for Technika '27 is being prepared. Official briefs and entry details will appear here when confirmed.",
-    label: "Art & Craft",
-  },
-  "/frame-focus": {
-    title: "Frame & Focus Chamber — Technika '27",
-    description:
-      "The visual event chamber for Technika '27 is being prepared. Official briefs and submission details will appear here when confirmed.",
-    label: "Frame & Focus",
-  },
-  "/esports": {
-    title: "E-sports Chamber — Technika '27",
-    description:
-      "The e-sports event chamber for Technika '27 is being prepared. Official games, rules, and registration details will appear here when confirmed.",
-    label: "E-sports",
-  },
-  "/merchandise": {
-    title: "Festival Merchandise — Technika '27",
-    description:
-      "The official Technika '27 merchandise catalogue is being prepared. Product and ordering information will appear here when confirmed.",
-    label: "Merchandise",
-  },
   "/core": {
     title: "Organising Council — Technika '27",
     description:
-      "The official organising council directory for Technika '27 will be revealed here when the roster is confirmed.",
+      "Meet the organising council and event leads for Technika '27.",
     label: "Core Team",
   },
   "/devs": {
     title: "Web Sorcerers — Technika '27",
     description:
-      "The official Technika '27 developers directory will be revealed here when credits and roles are confirmed.",
+      "Meet the developers behind the Technika '27 website.",
     label: "Developers",
   },
   "/timeline": {
     title: "Programme Timeline — Technika '27",
     description:
-      "The official Technika '27 programme timeline will appear here when dates, sessions, and venues are confirmed.",
+      "Explore the 15–17 January 2027 festival programme and available event slots at BIT Patna.",
     label: "Timeline",
-  },
-  "/event-timeline": {
-    title: "Live Event Timeline — Technika '27",
-    description:
-      "The live Technika '27 programme view will be enabled here when the official schedule feed exists.",
-    label: "Live Timeline",
-  },
-  "/accommodation": {
-    title: "Guest Quarters — Technika '27",
-    description:
-      "Official Technika '27 accommodation information will appear here when arrangements are confirmed.",
-    label: "Accommodation",
   },
   "/registrations": {
     title: "Technika '27 Registrations | BIT Patna",
     description:
-      "Prepare for Technika '27 registrations at BIT Patna. Explore the four competition tracks, participation guidance, FAQs, and registration updates.",
+      "Explore alumni registration details and browse the Technika '27 event registry at BIT Patna.",
     label: "Registrations",
   },
   "/members": {
@@ -146,7 +92,7 @@ export const pageSeo = {
   "/alumni": {
     title: "Technika '27 Alumni & Memories | BIT Patna",
     description:
-      "Rediscover the Technika community at BIT Patna through alumni stories, festival memories, mentorship opportunities, and the Hall of Legacies.",
+      "Explore the Technika '27 alumni reunion at BIT Patna and memories from earlier editions.",
     label: "Alumni",
   },
   "/contact": {
@@ -155,10 +101,15 @@ export const pageSeo = {
       "Find BIT Patna campus directions and official enquiry updates for Technika '27 participants, college delegates, alumni, and festival partners.",
     label: "Contact",
   },
+  "/cancellation-refund-policy": {
+    title: "Cancellation & Refund Policy — Technika '27",
+    description: "Read the Technika ’27 cancellation policy and get help with duplicate charges or failed payment debits.",
+    label: "Cancellation & Refund Policy",
+  },
   "/privacy-policy": {
     title: "Privacy Policy",
     description:
-      "Read the Technika 2K26 privacy policy for website, account, contact, and analytics data.",
+      "Read the Technika 2K27 privacy policy for website, account, contact, and analytics data.",
     label: "Privacy Policy",
   },
   "/terms-conditions": {
@@ -166,18 +117,6 @@ export const pageSeo = {
     description:
       "Read the Technika '27 terms and conditions for festival participation, website usage, and code of conduct.",
     label: "Terms & Conditions",
-  },
-  "/delegate-registration": {
-    title: "Delegate Registration — Technika ’27",
-    description:
-      "Prepare your college delegation for Technika ’27 at BIT Patna. Delegate registration details will be published when the official portal opens.",
-    label: "Delegate Registration",
-  },
-  "/delegate-group-registration": {
-    title: "Group Delegate Registration — Technika ’27",
-    description:
-      "Bring your full college contingent to Technika ’27 at BIT Patna. Group registration details will be announced with the delegate portal.",
-    label: "Group Registration",
   },
 } as const;
 

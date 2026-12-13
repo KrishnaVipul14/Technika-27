@@ -1,9 +1,25 @@
+import { events } from "@/lib/events-data";
+
 export const festival = {
   name: "Technika '27",
-  dateLabel: "08 — 10 January 2027",
-  start: "2027-01-08T09:00:00+05:30",
+  dateLabel: "15–17 January 2027",
+  start: "2027-01-15T09:00:00+05:30",
+  end: "2027-01-17",
+  calendarEnd: "2027-01-18",
   location: "BIT Patna, Bihar",
 };
+
+export const festivalStats = {
+  events: String(events.length),
+  participants: "2,000+",
+  colleges: "30+",
+};
+
+export const festivalDays = [
+  { date: "15 January", title: "The Opening", preview: "Inauguration, flagship hackathon and exhibitions." },
+  { date: "16 January", title: "The Arena", preview: "Robotics, coding, esports and performances." },
+  { date: "17 January", title: "The Finale", preview: "Final demos, prize distribution and the closing show." },
+];
 
 export type NavigationItem = {
   label: string;
@@ -23,8 +39,7 @@ export const navigation: NavigationItem[] = [
     dropdown: true,
     children: [
       { label: "Event registry", href: "/events" },
-      { label: "Merchandise", href: "/merchandise" },
-      { label: "Accommodation", href: "/accommodation" },
+      { label: "Alumni registration", href: "/alumni" },
     ],
   },
   {
@@ -82,80 +97,6 @@ export const houses = [
     rune: "H",
     description:
       "For the creative collaborators who bring people, purpose, and magic together.",
-  },
-];
-
-export const schedule = [
-  {
-    day: "I",
-    date: "16 JAN",
-    title: "The Opening",
-    events: [
-      {
-        time: "24 HOURS",
-        category: "Flagship Hackathon",
-        title: "Dev Conquest",
-        description:
-          "Build, collaborate, and compete in Technika’s 24-hour flagship hackathon.",
-        venue: "Innovation Hall",
-        icon: "code",
-        color: "gold",
-      },
-      {
-        time: "06:00 PM",
-        category: "Inauguration",
-        title: "Opening Ceremony",
-        description:
-          "Join the inauguration and welcome address as Technika 2K26 begins.",
-        venue: "Main Auditorium",
-        icon: "flame",
-        color: "crimson",
-      },
-    ],
-  },
-  {
-    day: "II",
-    date: "17 JAN",
-    title: "The Arena",
-    events: [
-      {
-        time: "ALL DAY",
-        category: "Technical Festival",
-        title: "Technical Events",
-        description:
-          "Coding contests, robotics, E-Sports, and more across the BIT Patna campus.",
-        venue: "BIT Patna Campus",
-        icon: "bot",
-        color: "blue",
-      },
-      {
-        time: "ALL DAY",
-        category: "Creative Festival",
-        title: "Cultural & Fun",
-        description:
-          "Bring your energy to the cultural, creative, and fun experiences of Technika.",
-        venue: "Festival Grounds",
-        icon: "music",
-        color: "crimson",
-      },
-    ],
-  },
-  {
-    day: "III",
-    date: "18 JAN",
-    title: "The Finale",
-    events: [
-      {
-        time: "07:00 PM",
-        category: "Closing Ceremony",
-        title: "Closing Ceremony",
-        description:
-          "Close the festival with a celebration featuring key artist Mohammed Irfan.",
-        venue: "Open Air Stage",
-        icon: "music",
-        color: "gold",
-      },
-    ],
   },
 ];
 
