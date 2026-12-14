@@ -70,7 +70,7 @@ export const webDesignTeam: CoreMember[] = [
     url: "https://www.instagram.com/thek.krisshhh/?hl=en",
   },
   {
-    image: "https://i.ibb.co/yvpDwZq/Aditya-Shrivastava.jpg",
+    image: "https://i.ibb.co/tj7r2Hd/Aditya-shrivastava.jpg",
     title: "Aditya Shrivastava",
     subtitle: "CO-HEAD",
     handle: "@aditya_shrivastava_21_",
@@ -79,7 +79,6 @@ export const webDesignTeam: CoreMember[] = [
     url: "https://www.instagram.com/aditya_shrivastava_21_/",
   },
 ];
-
 // TREASURY TEAM
 export const treasuryTeam: CoreMember[] = [
   {
@@ -108,6 +107,15 @@ export const treasuryTeam: CoreMember[] = [
     borderColor: "#2C3E50",
     gradient: "linear-gradient(145deg, #2C3E50, #9B59B6)",
     url: "https://www.instagram.com/daksha_cr/",
+  },
+  {
+    image: "https://i.ibb.co/Qv5vWRdn/Arman-Sinha.jpg",
+    title: "Arman Sinha",
+    subtitle: "CO-HEAD",
+    handle: "@_.armaxn._",
+    borderColor: "#2C3E50",
+    gradient: "linear-gradient(145deg, #2C3E50, #9B59B6)",
+    url: "https://www.instagram.com/_.armaxn._/",
   },
 ];
 
@@ -355,7 +363,7 @@ export const publicityTeam: CoreMember[] = [
     url: "https://www.instagram.com/sapnayadav04_/",
   },
   {
-    image: "https://i.ibb.co/1fpLk8rR/Rupalii-Sharmaa.jpg",
+    image: "https://i.ibb.co/ynY4s7VL/Rupali-Sharma.jpg",
     title: "Rupali Sharma",
     subtitle: "CO-HEAD",
     handle: "@_rupali.sharmaa_",
@@ -479,8 +487,8 @@ export const foodCateringTeam: CoreMember[] = [
 // CULTURAL MANAGEMENT TEAM
 export const culturalManagementTeam: CoreMember[] = [
   {
-    image: "https://i.ibb.co/k2hpfbZ7/Aditi-Shrivastav.jpg",
-    title: "Aditi Shrivastav",
+    image: "https://i.ibb.co/kVr4RXYn/Aditi-Shrivastava.png",
+    title: "Aditi Shrivastava",
     subtitle: "HEAD",
     handle: "@aditi_shrivastava2728",
     borderColor: "#FF6B6B",
