@@ -39,12 +39,13 @@ export const navigation: NavigationItem[] = [
     dropdown: true,
     children: [
       { label: "Event registry", href: "/events" },
-      { label: "Alumni registration", href: "/alumni" },
+      { label: "Merchandise", href: "/merchandise" },
+      { label: "Accommodation", href: "/accommodation" },
     ],
   },
   {
     label: "Members",
-    href: "/members",
+    href: "/core",
     dropdown: true,
     children: [
       { label: "Core team", href: "/core" },

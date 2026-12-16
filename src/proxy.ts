@@ -119,6 +119,5 @@ export const config = {
     "/register",
     "/login",
     "/reset-password",
-    "/sorting",
   ],
 };

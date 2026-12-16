@@ -1,5 +1,14 @@
-import { permanentRedirect } from "next/navigation";
+import { MerchandiseExperience } from "@/components/merchandise/merch-experience";
+import { BreadcrumbsSchema } from "@/components/structured-data";
+import { createPageMetadata } from "@/lib/seo";
 
-export default function LegacyPage() {
-  permanentRedirect("/alumni#alumni-registration");
+export const metadata = createPageMetadata("/merchandise");
+
+export default function MerchandisePage() {
+  return (
+    <>
+      <BreadcrumbsSchema path="/merchandise" />
+      <MerchandiseExperience />
+    </>
+  );
 }
