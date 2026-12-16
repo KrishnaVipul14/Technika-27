@@ -150,13 +150,18 @@ export const developers: Developer[] = [
   {
     slug: "aditya-shrivastava",
     name: "Aditya Shrivastava",
-    photo: "/images/devs/aditya.webp",
+    photo: "https://i.ibb.co/tj7r2Hd/Aditya-shrivastava.jpg",
     contribution: ["QA", "Design System"],
     branch: "CSE",
     year: "2nd Year",
     house: "hufflepuff",
     bio: "Draws the castle before anyone writes a line of code, then argues about the spacing.",
     socials: [
+      { kind: "github", href: "https://github.com/adiiii-28" },
+      {
+        kind: "linkedin",
+        href: "https://www.linkedin.com/in/aditya-shrivastava-684761383/",
+      },
       {
         kind: "instagram",
         href: "https://www.instagram.com/aditya_shrivastava_21_/",
