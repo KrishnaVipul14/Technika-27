@@ -152,15 +152,20 @@ function RegistrationParchment() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  // Load the registration (and prefill from the profile) once signed in.
+  // Load the registration (and prefill from the profile) once per signed-in
+  // user, i.e. on page load. Keyed on id/email, not the `user` object: Supabase
+  // hands out a new object on every token refresh / tab focus, which would
+  // re-fetch the status repeatedly and trip the API rate limit.
+  const userId = user?.id;
+  const userEmail = user?.email ?? "";
   useEffect(() => {
-    if (!user) return;
+    if (!userId) return;
     const controller = new AbortController();
     (async () => {
       try {
         const [status, profile] = await Promise.all([
           getAlumniStatus(),
-          readAlumniProfile(user.id, controller.signal),
+          readAlumniProfile(userId, controller.signal),
         ]);
         if (controller.signal.aborted) return;
         const p = profile.status === "ready" ? profile.profile : null;
@@ -172,7 +177,7 @@ function RegistrationParchment() {
             ? { ...status.details, size: status.details.size ?? "" }
             : {}),
           // The ticket always goes to the signed-in account's email.
-          email: user.email ?? "",
+          email: userEmail,
         });
         setReg(status);
         if (status.status === "confirmed") {
@@ -184,7 +189,7 @@ function RegistrationParchment() {
       }
     })();
     return () => controller.abort();
-  }, [user]);
+  }, [userId, userEmail]);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
