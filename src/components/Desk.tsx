@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type PointerEvent, type ReactNode } from "react";
 import {
   ArrowDown,
   ArrowLeft,
@@ -14,7 +14,15 @@ import {
 } from "lucide-react";
 import { festival } from "@/lib/festival";
 import { getSupabase } from "@/lib/supabase/client";
-import { alumniIntegrations } from "@/lib/alumni-registry";
+import {
+  alumniIntegrations,
+  getAlumniStatus,
+  getAlumniTicket,
+  readAlumniProfile,
+  registerAlumni,
+  type AlumniDraft,
+  type AlumniStatus,
+} from "@/lib/alumni-registry";
 import { useAuth } from "@/components/auth-provider";
 import { Ink, Rise, Sheet } from "./Ink";
 
@@ -130,18 +138,114 @@ function Field({
   );
 }
 
+const EMPTY_DRAFT: AlumniDraft = { name: "", yearOfPassing: "", phone: "", email: "", size: "" };
+const BUTTON =
+  "inline-flex items-center justify-center gap-2 rounded-lg border border-[#f2d6a2]/60 bg-[#7a1f1d] px-5 py-2.5 font-jakarta text-sm font-semibold text-[#faf2e1] transition hover:bg-[#8e2422] disabled:opacity-60";
+const NOTICE =
+  "mt-4 flex items-center gap-2 rounded-lg border border-[#e6c99b]/25 bg-[#291b10]/70 px-4 py-3 font-jakarta text-sm font-semibold text-[#f0dfc2]";
+
 function RegistrationParchment() {
+  const { user, loading } = useAuth();
+  const [reg, setReg] = useState<AlumniStatus | null>(null);
+  const [ticketId, setTicketId] = useState("");
+  const [draft, setDraft] = useState<AlumniDraft>(EMPTY_DRAFT);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  // Load the registration (and prefill from the profile) once signed in.
+  useEffect(() => {
+    if (!user) return;
+    const controller = new AbortController();
+    (async () => {
+      try {
+        const [status, profile] = await Promise.all([
+          getAlumniStatus(),
+          readAlumniProfile(user.id, controller.signal),
+        ]);
+        if (controller.signal.aborted) return;
+        const p = profile.status === "ready" ? profile.profile : null;
+        setDraft({
+          ...EMPTY_DRAFT,
+          name: p?.full_name ?? "",
+          phone: p?.phone ?? "",
+          email: user.email ?? "",
+          ...(status.status !== "unregistered" && status.details
+            ? { ...status.details, size: status.details.size ?? "" }
+            : {}),
+        });
+        setReg(status);
+        if (status.status === "confirmed") {
+          const ticket = await getAlumniTicket().catch(() => null);
+          if (!controller.signal.aborted && ticket) setTicketId(ticket.ticketId);
+        }
+      } catch (e) {
+        if (!controller.signal.aborted) setError(e instanceof Error ? e.message : "Could not load your registration.");
+      }
+    })();
+    return () => controller.abort();
+  }, [user]);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+    setError("");
+    try {
+      const result = await registerAlumni(draft);
+      if (result.status === "pending_payment") {
+        window.location.href = result.paymentUrl; // PhonePe; returns to /alumni
+        return;
+      }
+      setReg({ status: "confirmed" });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Registration failed. Please try again.");
+    }
+    setSubmitting(false);
+  };
+
+  const set = (key: keyof AlumniDraft) => (e: { target: { value: string } }) =>
+    setDraft((d) => ({ ...d, [key]: e.target.value }));
+
+  const confirmed = reg?.status === "confirmed";
+  const pending = reg?.status === "pending_payment";
+  const formLocked = !user || !reg || confirmed || submitting;
+
   return (
     <Sheet className="p-6 text-[#eadbc0] sm:p-10">
       <section id="alumni-registration" aria-labelledby="alumni-registration-title">
         <p className={KICKER}>The registration parchment</p>
         <h2 id="alumni-registration-title" className="mt-2 font-serif text-4xl leading-tight text-[#faf2e1] sm:text-5xl">
-          The alumni ledger is sealed.
+          {confirmed ? "Your name is in the ledger." : "Sign the alumni ledger."}
         </h2>
-        <p className="mt-4 flex items-center gap-2 rounded-lg border border-[#e6c99b]/25 bg-[#291b10]/70 px-4 py-3 font-jakarta text-sm font-semibold text-[#f0dfc2]">
-          <LockKeyhole size={16} aria-hidden />
-          Registration yet to start
-        </p>
+
+        {loading || (user && !reg && !error) ? (
+          <p role="status" className={NOTICE}>Checking your registration…</p>
+        ) : !user ? (
+          <p className={NOTICE}>
+            <LockKeyhole size={16} aria-hidden />
+            <Link href="/login?next=/alumni" className="underline underline-offset-4 hover:text-white">
+              Sign in to register
+            </Link>
+          </p>
+        ) : confirmed ? (
+          <p role="status" className={NOTICE}>
+            <ShieldCheck size={16} aria-hidden />
+            Registration confirmed. Payment received.
+            {ticketId && <span className="ml-auto font-mono text-xs">{ticketId}</span>}
+          </p>
+        ) : pending ? (
+          <p role="status" className={NOTICE}>
+            Payment pending.
+            {reg.paymentUrl && (
+              <a href={reg.paymentUrl} className="ml-auto underline underline-offset-4 hover:text-white">
+                Complete payment
+              </a>
+            )}
+          </p>
+        ) : reg?.status === "failed" ? (
+          <p role="status" className={NOTICE}>Your last payment didn’t go through. Please try again.</p>
+        ) : null}
+
         <div className="mt-5 font-jakarta text-sm leading-relaxed">
           <p className="text-xl font-semibold text-[#faf2e1]">₹1,499 (INR)</p>
           <ul className="mt-2 list-disc pl-5">
@@ -151,29 +255,43 @@ function RegistrationParchment() {
           </ul>
         </div>
 
-        <fieldset disabled className="mt-6 grid gap-4 sm:grid-cols-2">
-          <legend className="sr-only">Alumni registration form preview</legend>
-          <Field id="alumni-name" label="Full Name">
-            <input id="alumni-name" className={INPUT} type="text" />
-          </Field>
-          <Field id="alumni-year" label="Year of Graduation">
-            <input id="alumni-year" className={INPUT} type="text" />
-          </Field>
-          <Field id="alumni-phone" label="Contact Number">
-            <input id="alumni-phone" className={INPUT} type="tel" />
-          </Field>
-          <Field id="alumni-email" label="Email Address">
-            <input id="alumni-email" className={INPUT} type="email" />
-          </Field>
-          <Field id="alumni-size" label="Welcome Kit Size">
-            <select id="alumni-size" className={INPUT}>
-              <option>Choose your size</option>
-              {alumniIntegrations.merchandise.sizes.map((size) => (
-                <option key={size}>{size}</option>
-              ))}
-            </select>
-          </Field>
-        </fieldset>
+        <form onSubmit={submit}>
+          <fieldset disabled={formLocked} className="mt-6 grid gap-4 sm:grid-cols-2">
+            <legend className="sr-only">Alumni registration form</legend>
+            <Field id="alumni-name" label="Full Name">
+              <input id="alumni-name" className={INPUT} type="text" required minLength={2} maxLength={120} autoComplete="name" value={draft.name} onChange={set("name")} />
+            </Field>
+            <Field id="alumni-year" label="Year of Graduation">
+              <input id="alumni-year" className={INPUT} type="text" inputMode="numeric" required pattern="\d{4}" title="4-digit year, e.g. 2019" maxLength={4} value={draft.yearOfPassing} onChange={set("yearOfPassing")} />
+            </Field>
+            <Field id="alumni-phone" label="Contact Number">
+              <input id="alumni-phone" className={INPUT} type="tel" required autoComplete="tel" pattern="[0-9+\-\s()]{8,20}" title="10-digit mobile number" value={draft.phone} onChange={set("phone")} />
+            </Field>
+            <Field id="alumni-email" label="Email Address">
+              <input id="alumni-email" className={INPUT} type="email" required autoComplete="email" value={draft.email} onChange={set("email")} />
+            </Field>
+            <Field id="alumni-size" label="Welcome Kit Size">
+              <select id="alumni-size" className={INPUT} required value={draft.size} onChange={set("size")}>
+                <option value="">Choose your size</option>
+                {alumniIntegrations.merchandise.sizes.map((size) => (
+                  <option key={size}>{size}</option>
+                ))}
+              </select>
+            </Field>
+          </fieldset>
+
+          {error && (
+            <p role="alert" className="mt-4 font-jakarta text-sm text-[#ff9aa8]">
+              {error}
+            </p>
+          )}
+
+          {user && reg && !confirmed && (
+            <button type="submit" disabled={submitting} className={`mt-6 ${BUTTON}`}>
+              {submitting ? "Opening payment…" : pending ? "Continue to payment · ₹1,499" : "Register & pay ₹1,499"}
+            </button>
+          )}
+        </form>
       </section>
     </Sheet>
   );
