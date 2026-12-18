@@ -4,16 +4,15 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, MouseEvent, PointerEvent, ReactNode } from "react";
 import {
-  Github,
   Globe,
-  Instagram,
   Link2,
-  Linkedin,
   Mail,
   RotateCcw,
   RotateCw,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { Github, Instagram, Linkedin } from "./brand-icons";
+import type { SocialIcon } from "./brand-icons";
 import {
   motion,
   useMotionTemplate,
@@ -42,7 +41,7 @@ const FRAME_GRADIENT =
 const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--dev-top)]";
 
-const SOCIAL_META: Record<SocialKind, { label: string; Icon: LucideIcon }> = {
+const SOCIAL_META: Record<SocialKind, { label: string; Icon: LucideIcon | SocialIcon }> = {
   github: { label: "GitHub", Icon: Github },
   linkedin: { label: "LinkedIn", Icon: Linkedin },
   instagram: { label: "Instagram", Icon: Instagram },
