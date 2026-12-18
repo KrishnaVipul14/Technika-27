@@ -103,6 +103,13 @@ export async function registerAlumni(draft: AlumniDraft): Promise<AlumniRegister
   return data;
 }
 
+/** Existing booking: syncs payment status; if unpaid, returns a fresh payment link. */
+export async function refreshAlumniPayment(): Promise<AlumniStatus> {
+  const { ok, data } = await api<AlumniStatus>("/alumni/refresh", { method: "POST" });
+  if (!ok) throw new Error(errorMessage(data, "Could not refresh the payment status."));
+  return data;
+}
+
 /** Ticket QR value of a confirmed registration. */
 export async function getAlumniTicket(): Promise<{ ticketId: string; qrData: string } | null> {
   const { ok, data } = await api<{ ticketId: string; qrData: string }>("/alumni/qr");
