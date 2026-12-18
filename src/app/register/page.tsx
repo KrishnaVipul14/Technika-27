@@ -7,7 +7,7 @@ import { getServerSupabase } from "@/lib/supabase/server";
 
 export const metadata = createPrivateMetadata(
   "Register — Begin Your Ceremony",
-  "Create a Technika 2K26 account and verify your email before entering the Sorting Ceremony.",
+  "Create a Technika 2K27 account and verify your email before entering the Sorting Ceremony.",
   "/register",
 );
 

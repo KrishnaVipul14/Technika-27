@@ -7,7 +7,7 @@ import { getServerSupabase } from "@/lib/supabase/server";
 
 export const metadata = createPrivateMetadata(
   "Common Room — Your House Sanctuary",
-  "Enter your private Technika 2K26 House Common Room.",
+  "Enter your private Technika 2K27 House Common Room.",
   "/common-room",
 );
 

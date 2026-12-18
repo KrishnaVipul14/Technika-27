@@ -7,7 +7,7 @@ import { createPrivateMetadata } from "@/lib/seo";
 
 export const metadata = createPrivateMetadata(
   "Dashboard — Your Technika Command Centre",
-  "Your private Technika 2K26 account dashboard.",
+  "Your private Technika 2K27 account dashboard.",
   "/dashboard",
 );
 

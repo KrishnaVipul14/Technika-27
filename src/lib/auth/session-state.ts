@@ -20,7 +20,22 @@ export function sanitizeNextPath(
   options?: { fallback?: string; allowAuthRoutes?: boolean },
 ): string {
   const fallback = options?.fallback ?? "/dashboard";
-  if (!next || !next.startsWith("/") || next.startsWith("//")) {
+  // Browsers treat "\" like "/", so "/\evil.com" would leave the site; also
+  // refuse control characters and over-long values.
+  if (
+    !next ||
+    next.length > 512 ||
+    !next.startsWith("/") ||
+    next.startsWith("//") ||
+    next.includes("\\") ||
+    /[\u0000-\u001F\u007F]/.test(next)
+  ) {
+    return fallback;
+  }
+  try {
+    const base = "https://technika.invalid";
+    if (new URL(next, base).origin !== base) return fallback;
+  } catch {
     return fallback;
   }
 

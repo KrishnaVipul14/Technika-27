@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { festivalDays, festivalStats } from "@/lib/festival";
 import React, { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import {
@@ -19,33 +20,10 @@ import {
 import { setHomeIntroCompleted } from "@/lib/intro-state";
 import { useMagic } from "@/components/experience";
 
-const TIMELINE_DAYS = [
-  {
-    day: "Day 0",
-    subtitle: "Arrival & Onboarding",
-    summary: "Delegate check-in, welcome kits & campus walkthrough",
-  },
-  {
-    day: "Day 1",
-    subtitle: "The Opening",
-    summary: "Grand inauguration, 24-hr hackathon & tech exhibitions",
-  },
-  {
-    day: "Day 2",
-    subtitle: "The Arena",
-    summary: "Robotics, coding battles, e-sports & pro nights",
-  },
-  {
-    day: "Day 3",
-    subtitle: "The Finale",
-    summary: "Final demos, prize distribution & closing pro show",
-  },
-] as const;
-
 const EVENT_STATS = [
-  { value: "30+", label: "Events", icon: Trophy },
-  { value: "1000+", label: "Participants", icon: Users },
-  { value: "10+", label: "Colleges", icon: GraduationCap },
+  { value: festivalStats.events, label: "Events", icon: Trophy },
+  { value: festivalStats.participants, label: "Participants", icon: Users },
+  { value: festivalStats.colleges, label: "Colleges", icon: GraduationCap },
 ] as const;
 
 const BIT_PILLARS = [
@@ -216,7 +194,7 @@ export function MobileHogwartsJourney({
                 <CalendarDays size={11} /> 01 / Event Timeline
               </span>
               <h3 className="font-legendary mt-1 text-2xl font-normal text-zinc-100">
-                Four days of{" "}
+                Three days of{" "}
                 <em className="font-serif italic text-fg-brand">Technika.</em>
               </h3>
             </div>
@@ -247,9 +225,9 @@ export function MobileHogwartsJourney({
             </div>
 
             <div className="flex flex-1 flex-col gap-5">
-              {TIMELINE_DAYS.map((item, idx) => (
+              {festivalDays.map((item, idx) => (
                 <motion.div
-                  key={item.day}
+                  key={item.date}
                   initial={{ opacity: 0, x: 18 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.35 }}
@@ -262,12 +240,12 @@ export function MobileHogwartsJourney({
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-orbiter text-[10px] font-semibold uppercase tracking-[0.2em] text-fg-brand">
-                      {item.day} · {item.subtitle}
+                      {item.date} · {item.title}
                     </span>
                     <span className="h-1.5 w-1.5 rounded-full bg-brand/80" />
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-zinc-200/90">
-                    {item.summary}
+                    {item.preview} Session dates to be announced.
                   </p>
                 </motion.div>
               ))}
@@ -306,20 +284,11 @@ export function MobileHogwartsJourney({
             </p>
           </motion.div>
 
-          {/* 30+ Events · 1000+ Participants · 10+ Colleges with individual parallax */}
           <div className="mt-7 grid grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-5">
             {EVENT_STATS.map(({ value, label, icon: Icon }, idx) => (
               <motion.div
                 key={label}
                 style={{ y: statParallax[idx] }}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{
-                  duration: 0.55,
-                  delay: idx * 0.1,
-                  ease: REVEAL_EASE,
-                }}
                 className="px-2 text-center"
               >
                 <div className="inline-flex items-center justify-center gap-1 font-serif text-2xl font-bold text-fg-brand">

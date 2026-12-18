@@ -1,3 +1,5 @@
+import { getEventBySlug } from "./events-data";
+
 export type MapCategory = "technical" | "fun" | "cultural";
 export type EventStatus = "established" | "proposed";
 
@@ -34,8 +36,8 @@ export type FestivalEvent = {
   venueId: string;
   start?: string;
   end?: string;
-  registrationUrl?: string;
   image?: string;
+  registrationUrl?: string;
 };
 
 export const mapCategories: Record<MapCategory, {
@@ -112,7 +114,15 @@ export const mapVenues: MapVenue[] = [
 export const maraudersMapEvents: FestivalEvent[] = [
   // Technical — established
   { id: "algo-apex", name: "Algo Apex", category: "technical", status: "established", description: "Competitive programming and algorithmic problem-solving.", venueId: "wizarding-labs" },
-  { id: "dev-conquest-hackathon", name: "Dev Conquest — Hackathon", category: "technical", status: "established", description: "Team-based hackathon to build and present solutions.", venueId: "wizarding-labs" },
+  {
+    id: "dev-conquest-hackathon",
+    name: "Dev Conquest — Hackathon",
+    category: "technical",
+    status: "established",
+    description: "Team-based hackathon to build and present solutions.",
+    venueId: "wizarding-labs",
+    registrationUrl: getEventBySlug("hackathon")?.externalRegistrationUrl,
+  },
   { id: "robo-gladiators", name: "Robo Gladiators", category: "technical", status: "established", description: "Custom-built robotics competition.", venueId: "wizarding-labs" },
   { id: "robo-soccer", name: "Robo Soccer", category: "technical", status: "established", description: "Robot-control football competition.", venueId: "wizarding-labs" },
   { id: "startup-sphere", name: "Startup Sphere", category: "technical", status: "established", description: "Innovation, entrepreneurship, and startup pitching.", venueId: "wizarding-labs" },

@@ -1,3 +1,4 @@
+import { festivalContact } from "@/lib/festival-contact";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -102,6 +103,15 @@ export default function ContactPage() {
           </span>
         </Rise>
       </header>
+
+      <section className="mx-auto mb-8 max-w-2xl px-5" aria-labelledby="contact-details">
+        <h2 id="contact-details" className={`${HAND} mb-3 text-4xl`}>Contact Us</h2>
+        <ul className="space-y-2 text-sm">
+          <li><a className="underline" href={`mailto:${festivalContact.email}`}>{festivalContact.email}</a></li>
+          <li>{festivalContact.supportName} · <a className="underline" href={`mailto:${festivalContact.supportEmail}`}>{festivalContact.supportEmail}</a> · <a className="underline" href={festivalContact.supportPhoneHref}>{festivalContact.supportPhone}</a></li>
+          <li>{festivalContact.merchantName} · <a className="underline" href={`mailto:${festivalContact.merchantEmail}`}>{festivalContact.merchantEmail}</a></li>
+        </ul>
+      </section>
 
       {/* Form on parchment */}
       <section className="mx-auto max-w-2xl px-4 sm:px-6">
@@ -228,9 +238,7 @@ export default function ContactPage() {
               <p className={`mt-2 flex gap-2 text-sm leading-relaxed ${SOFT}`}>
                 <MapPin size={14} className="mt-1 shrink-0" />
                 <span>
-                  Birla Institute of Technology, Patna Campus
-                  <br />
-                  Near Patna Airport, Bihar · 800014
+                  {festivalContact.address}
                 </span>
               </p>
             </div>

@@ -36,6 +36,18 @@ import { buildAuthCallbackUrl } from "@/lib/auth/redirect-url";
 import { isEmailConfirmed } from "@/lib/auth/session-state";
 import { isBitMesraEmail } from "@/lib/bit-email";
 import {
+  INPUT_LIMITS,
+  checkNewPassword,
+  cleanEmail,
+  cleanText,
+  honeypotProps,
+  isHoneypotFilled,
+  isValidEmail,
+  isValidName,
+  isValidPhone,
+  normalizePhone,
+} from "@/lib/input-safety";
+import {
   houseFromValue,
   houseThemes,
   themeAttributeForHouse,
@@ -631,16 +643,20 @@ export function SignupExperience({
     setMessage("");
 
     const form = new FormData(event.currentTarget);
-    const email = String(form.get("email") || "").trim();
-    const name = String(form.get("name") || "").trim();
-    const college = String(form.get("college") || "").trim();
-    const phone = String(form.get("phone") || "")
-      .trim()
-      .replace(/[\s().-]/g, "");
+    // Bots fill the hidden honeypot field; humans never see it.
+    if (isHoneypotFilled(form)) return;
+    const email = cleanEmail(form.get("email"));
+    const name = cleanText(form.get("name"), { max: INPUT_LIMITS.name });
+    const college = cleanText(form.get("college"), { max: INPUT_LIMITS.college });
+    const phone = normalizePhone(form.get("phone"));
     const password = String(form.get("password") || "");
     const confirmPassword = String(form.get("confirmPassword") || "");
 
-    if (isSignup && name.length < 2) {
+    if (!isReset && !isValidEmail(email)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (isSignup && !isValidName(name)) {
       setError("Please enter your full name (at least 2 characters).");
       return;
     }
@@ -648,19 +664,25 @@ export function SignupExperience({
       setError("Please enter your college or institution name.");
       return;
     }
-    if (isSignup && !/^\+?\d{10,15}$/.test(phone)) {
+    if (isSignup && !isValidPhone(phone)) {
       setError(
         "Enter a valid 10-15 digit phone number (e.g. +91 98765 43210).",
       );
       return;
     }
-    if (
-      isNewPassword &&
-      (password.length < 12 || !/[a-z]/i.test(password) || !/\d/.test(password))
-    ) {
+    const passwordProblem = isNewPassword ? checkNewPassword(password) : null;
+    if (passwordProblem === "long") {
+      setError("Please choose a shorter password (at most 72 characters).");
+      return;
+    }
+    if (passwordProblem) {
       setError(
         "Choose a password of 12+ characters containing at least one letter and one number.",
       );
+      return;
+    }
+    if (!isNewPassword && !isForgot && !password) {
+      setError("Please enter your password.");
       return;
     }
     if (isNewPassword && password !== confirmPassword) {
@@ -1216,6 +1238,30 @@ export function SignupExperience({
               </p>
             </motion.div>
 
+            {(mode === "login" || isSignup) && (
+              <p
+                role="note"
+                className="flex items-start gap-2 rounded-xl border border-brand-border bg-brand-soft/60 p-3 text-xs leading-relaxed text-zinc-200"
+              >
+                <GraduationCap
+                  size={15}
+                  className="mt-0.5 shrink-0 text-fg-brand"
+                  aria-hidden="true"
+                />
+                <span>
+                  <strong className="font-semibold text-fg-brand">
+                    BIT Patna students:
+                  </strong>{" "}
+                  {isSignup ? "sign up" : "sign in"} with your college-provided
+                  student email (
+                  <span className="whitespace-nowrap">…@bitmesra.ac.in</span>).
+                  Event registration is free
+                  for you, and no delegate pass is needed — your festival pass
+                  is issued offline by the college.
+                </span>
+              </p>
+            )}
+
             {user && isEmailConfirmed(user) && !isReset && !leaving && !busy && (
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-brand-border bg-brand-soft/60 p-3 text-xs text-zinc-200">
                 <span className="min-w-0 break-all">
@@ -1233,8 +1279,9 @@ export function SignupExperience({
             <motion.form
               variants={itemVariants}
               onSubmit={handleSubmit}
-              className="flex flex-col gap-3.5"
+              className="relative flex flex-col gap-3.5"
             >
+              <input {...honeypotProps} defaultValue="" />
               {isSignup && (
                 <>
                   <Field
@@ -1303,7 +1350,7 @@ export function SignupExperience({
                     isNewPassword ? "new-password" : "current-password"
                   }
                   minLength={isNewPassword ? 12 : 1}
-                  maxLength={128}
+                  maxLength={72}
                   placeholder="Your secret key to the castle"
                   hint={
                     isNewPassword
@@ -1338,7 +1385,7 @@ export function SignupExperience({
                   type={showPassword ? "text" : "password"}
                   autoComplete="new-password"
                   minLength={12}
-                  maxLength={128}
+                  maxLength={72}
                   placeholder={
                     isReset
                       ? "Repeat your new password"

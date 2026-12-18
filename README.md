@@ -23,14 +23,16 @@ For a production preview, run `npm run build` followed by `npm start`.
 | `/`, `/timeline`, `/event-timeline` | Festival landing page and schedules |
 | `/registrations`, `/events`, `/events/register` | Registration hub, event registry, and event-specific forms |
 | `/technical`, `/cultural`, `/esports` | Event track pages |
-| `/delegate`, `/delegate-registration`, `/accommodation` | Visiting delegation and accommodation information |
+| `/delegate`, `/delegate-registration`, `/delegate-group-registration`, `/accommodation` | Visiting delegation and accommodation information |
 | `/core`, `/devs` | Core committee and developers |
 | `/alumni`, `/merchandise`, `/marauders-map` | Alumni registry, merchandise preview, and festival map |
 | `/contact`, `/privacy-policy`, `/terms-conditions` | Contact form and public policies |
 | `/register`, `/login`, `/reset-password` | Account creation, sign-in, and password recovery |
 | `/dashboard`, `/common-room` | Verified member dashboard and 3D common room |
 
-The on-site event registration form is a frontend preview with backend persistence pending. Individual delegate registration is marked coming soon.
+The hackathon links to Unstop for registration. The on-site event registration form is a frontend preview with backend persistence pending. Solo and group delegate registration show coming-soon pages.
+
+Eligible BIT Patna students receive their festival passes offline through the college and see free event registration in the UI. Signed-in students identified by their BIT Patna email or profile flag see an eligibility notice for delegate and accommodation portals. The frontend rules are in [`src/lib/entitlements.ts`](src/lib/entitlements.ts). Any registration backend must enforce those rules independently.
 
 ## Accounts and Supabase
 
@@ -52,7 +54,7 @@ npm test
 npm run typecheck
 ```
 
-`npm test` runs ESLint and the production build. `npm run typecheck` runs `tsc --noEmit`.
+`npm test` runs ESLint and the production build. `npm run typecheck` runs the TypeScript 7 native compiler. GitHub Actions runs lint, a production build, and a production dependency audit on pull requests and pushes to `main`, `latest-update`, `feat/**`, and `fix/**`.
 
 ## Deployment
 
