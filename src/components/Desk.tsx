@@ -223,7 +223,11 @@ function RegistrationParchment() {
         window.location.href = result.paymentUrl; // PhonePe; returns to /alumni
         return;
       }
-      setReg((r) => (r && r.status !== "unregistered" ? { ...r, status: result.status } : r));
+      // Keep the saved details; drop the old link, it is no longer valid.
+      setReg((r) => {
+        const prev = r && r.status !== "unregistered" ? r : undefined;
+        return { status: result.status, details: prev?.details, bookingId: result.bookingId ?? prev?.bookingId };
+      });
       if (result.status === "confirmed") {
         const ticket = await getAlumniTicket().catch(() => null);
         if (ticket) setTicketId(ticket.ticketId);
