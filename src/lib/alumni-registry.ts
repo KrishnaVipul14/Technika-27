@@ -104,8 +104,14 @@ export async function registerAlumni(draft: AlumniDraft): Promise<AlumniRegister
 }
 
 /** Existing booking: syncs payment status; if unpaid, returns a fresh payment link. */
-export async function refreshAlumniPayment(): Promise<AlumniStatus> {
-  const { ok, data } = await api<AlumniStatus>("/alumni/refresh", { method: "POST" });
+export type AlumniRefreshResult = {
+  status: "pending_payment" | "confirmed" | "failed";
+  bookingId?: string;
+  paymentUrl?: string;
+};
+
+export async function refreshAlumniPayment(): Promise<AlumniRefreshResult> {
+  const { ok, data } = await api<AlumniRefreshResult>("/alumni/refresh", { method: "POST" });
   if (!ok) throw new Error(errorMessage(data, "Could not refresh the payment status."));
   return data;
 }
