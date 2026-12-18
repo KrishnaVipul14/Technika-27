@@ -1,14 +1,16 @@
 "use client";
 
 import type { CSSProperties, PointerEvent } from "react";
-import { Github, Instagram, Link2, Mail } from "lucide-react";
+import { Link2, Mail } from "lucide-react";
+import { Github, Instagram } from "./brand-icons";
 import { motion, useReducedMotion } from "motion/react";
 import type { HelperContributor, SocialKind } from "@/lib/developers";
+import type { SocialIcon } from "./brand-icons";
 import { getLogoPalette } from "@/components/dynamic-loading/house-palette";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const ICON_BY_KIND: Partial<Record<SocialKind, typeof Github>> = {
+const ICON_BY_KIND: Partial<Record<SocialKind, SocialIcon>> = {
   github: Github,
   instagram: Instagram,
 };
