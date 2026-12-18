@@ -1,6 +1,6 @@
 import { getSupabase } from "@/lib/supabase/client";
 
-/** Unsaved UI values, not database columns or a published submission contract. */
+/** Form values sent to POST /alumni/register on the backend. */
 export type AlumniDraft = {
   name: string;
   yearOfPassing: string;
@@ -17,58 +17,9 @@ export type AlumniProfileResult =
   | { status: "missing" }
   | { status: "unavailable" };
 
-export type PhoneValidationResult = { valid: boolean; error?: string };
-
-/**
- * Validate phone number: numbers, spaces, hyphens, plus sign, and parentheses only
- * @param phone - phone number to validate
- * @returns true if valid format
- */
-export function validatePhoneNumber(phone: string): boolean {
-  const phoneRegex = /^[0-9+\-\s()]*$/;
-  return phoneRegex.test(phone) && phone.trim().length >= 7;
-}
-
-/**
- * Sanitize phone number: keep only numeric characters for database storage
- * @param phone - phone number to sanitize
- * @returns sanitized phone with only numbers
- */
-export function sanitizePhoneNumber(phone: string): string {
-  return phone.replace(/[^0-9]/g, '');
-}
-
-/** Helper function for phone validation feedback */
-export function getPhoneValidationError(phone: string): string | null {
-  if (!phone) return null; // Don't show error while typing
-  if (!validatePhoneNumber(phone)) {
-    return "Phone number must contain only digits, spaces, hyphens, parentheses, and + symbol";
-  }
-  const digits = phone.replace(/[^0-9]/g, '');
-  if (digits.length < 7) {
-    return "Phone number must have at least 7 digits";
-  }
-  return null;
-}
-
-/** Alumni integration status and configuration */
 export const alumniIntegrations = {
-  // Alumni registration form is now collecting data
-  registration: {
-    status: "available",
-    message: "Alumni registration form — please provide your details to stay connected with the Technika community.",
-  },
-  // TODO(alumni): connect authoritative payment/status verification only when supplied.
-  // Account sign-in and local form interactions must never produce a paid/verified letter.
-  payment: {
-    status: "unavailable",
-    message: "Payment verification is not connected. No payment is requested or processed here.",
-  },
-  // TODO(alumni): populate options from the official merchandise source; do not invent a catalogue.
   merchandise: {
-    status: "unavailable",
     sizes: ["XS", "S", "M", "L", "XL", "XXL"] as readonly string[],
-    message: "Official merchandise sizes shown for preview; ordering is not connected.",
   },
 } as const;
 
@@ -96,56 +47,64 @@ export async function readAlumniProfile(userId: string, signal: AbortSignal): Pr
   }
 }
 
-/**
- * Save alumni registration data to Supabase
- * @param userId - authenticated user ID
- * @param data - alumni form data
- */
-export async function saveAlumniRegistration(
-  userId: string,
-  data: AlumniDraft
-): Promise<{ status: "success" | "error"; message?: string }> {
+/* ── Backend (Render) API. Registration and payment are handled server-side. ── */
+
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+
+export type AlumniStatus =
+  | { status: "unregistered" }
+  | { status: "pending_payment" | "confirmed" | "failed"; details?: AlumniDraft; bookingId?: string; paymentUrl?: string };
+
+export type AlumniRegisterResult =
+  | { status: "pending_payment"; bookingId: string; paymentUrl: string }
+  | { status: "confirmed"; message?: string };
+
+async function api<T>(path: string, init?: RequestInit): Promise<{ ok: boolean; status: number; data: T }> {
+  if (!API_URL) throw new Error("Registration is not available right now.");
+  const client = getSupabase();
+  const token = client ? (await client.auth.getSession()).data.session?.access_token : undefined;
+  if (!token) throw new Error("Please sign in again.");
+
+  let res: Response;
   try {
-    const error = getPhoneValidationError(data.phone);
-    if (error) {
-      return { status: "error", message: error };
-    }
-
-    const client = getSupabase();
-    if (!client) return { status: "error", message: "Database unavailable" };
-
-    // Save to profiles table
-    const { error: profileError } = await client
-      .from("profiles")
-      .update({
-        full_name: data.name,
-        phone: sanitizePhoneNumber(data.phone),
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", userId);
-
-    if (profileError) throw profileError;
-
-    // Save to alumni_registrations table
-    const { error: alumniError } = await client
-      .from("alumni_registrations")
-      .upsert({
-        user_id: userId,
-        full_name: data.name,
-        email: data.email,
-        phone: sanitizePhoneNumber(data.phone),
-        year_of_passing: data.yearOfPassing,
-        merchandise_size: data.size,
-        registered_at: new Date().toISOString(),
-      });
-
-    if (alumniError) throw alumniError;
-
-    return { status: "success" };
-  } catch (err) {
-    return {
-      status: "error",
-      message: err instanceof Error ? err.message : "Registration failed",
-    };
+    res = await fetch(`${API_URL}${path}`, {
+      ...init,
+      cache: "no-store",
+      headers: { Authorization: `Bearer ${token}`, ...(init?.body ? { "Content-Type": "application/json" } : {}) },
+    });
+  } catch {
+    throw new Error("Could not reach the server. Please try again.");
   }
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, data: data as T };
+}
+
+const errorMessage = (data: unknown, fallback: string) => {
+  const d = data as { message?: string; details?: { fieldErrors?: Record<string, string[]> } };
+  const field = Object.values(d?.details?.fieldErrors ?? {}).flat()[0];
+  return field || d?.message || fallback;
+};
+
+/** Current user's alumni registration; pending payments are re-checked server-side. */
+export async function getAlumniStatus(): Promise<AlumniStatus> {
+  const { ok, status, data } = await api<AlumniStatus>("/alumni/status");
+  if (status === 404) return { status: "unregistered" };
+  if (!ok) throw new Error(errorMessage(data, "Could not load your registration."));
+  return data;
+}
+
+/** Registers (or resumes) and returns a payment link, or confirmed if already paid. */
+export async function registerAlumni(draft: AlumniDraft): Promise<AlumniRegisterResult> {
+  const { ok, data } = await api<AlumniRegisterResult>("/alumni/register", {
+    method: "POST",
+    body: JSON.stringify({ ...draft, size: draft.size || null }),
+  });
+  if (!ok) throw new Error(errorMessage(data, "Registration failed. Please try again."));
+  return data;
+}
+
+/** Ticket QR value of a confirmed registration. */
+export async function getAlumniTicket(): Promise<{ ticketId: string; qrData: string } | null> {
+  const { ok, data } = await api<{ ticketId: string; qrData: string }>("/alumni/qr");
+  return ok ? data : null;
 }
