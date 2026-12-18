@@ -19,6 +19,7 @@ import {
   getAlumniStatus,
   getAlumniTicket,
   readAlumniProfile,
+  refreshAlumniPayment,
   registerAlumni,
   type AlumniDraft,
   type AlumniStatus,
@@ -209,12 +210,37 @@ function RegistrationParchment() {
     setSubmitting(false);
   };
 
+  const [refreshing, setRefreshing] = useState(false);
+  // Booking exists: the backend syncs the payment with Eventrr (a paid booking
+  // is saved as confirmed) and issues a fresh link for an unpaid one.
+  const refreshPayment = async () => {
+    if (refreshing) return;
+    setRefreshing(true);
+    setError("");
+    try {
+      const result = await refreshAlumniPayment();
+      if (result.status === "pending_payment" && result.paymentUrl) {
+        window.location.href = result.paymentUrl; // PhonePe; returns to /alumni
+        return;
+      }
+      setReg((r) => (r && r.status !== "unregistered" ? { ...r, status: result.status } : r));
+      if (result.status === "confirmed") {
+        const ticket = await getAlumniTicket().catch(() => null);
+        if (ticket) setTicketId(ticket.ticketId);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not refresh the payment status.");
+    }
+    setRefreshing(false);
+  };
+
   const set = (key: keyof AlumniDraft) => (e: { target: { value: string } }) =>
     setDraft((d) => ({ ...d, [key]: e.target.value }));
 
   const confirmed = reg?.status === "confirmed";
   const pending = reg?.status === "pending_payment";
-  const formLocked = !user || !reg || confirmed || submitting;
+  const hasBooking = reg?.status === "pending_payment" && !!reg.bookingId;
+  const formLocked = !user || !reg || confirmed || submitting || hasBooking;
 
   return (
     <Sheet className="p-6 text-[#eadbc0] sm:p-10">
@@ -242,11 +268,6 @@ function RegistrationParchment() {
         ) : pending ? (
           <p role="status" className={NOTICE}>
             Payment pending.
-            {reg.paymentUrl && (
-              <a href={reg.paymentUrl} className="ml-auto underline underline-offset-4 hover:text-white">
-                Complete payment
-              </a>
-            )}
           </p>
         ) : reg?.status === "failed" ? (
           <p role="status" className={NOTICE}>Your last payment didn’t go through. Please try again.</p>
@@ -292,11 +313,17 @@ function RegistrationParchment() {
             </p>
           )}
 
-          {user && reg && !confirmed && (
-            <button type="submit" disabled={submitting} className={`mt-6 ${BUTTON}`}>
-              {submitting ? "Opening payment…" : pending ? "Continue to payment · ₹1,499" : "Register & pay ₹1,499"}
+          {user && reg && !confirmed && (hasBooking ? (
+            // Booking exists: only sync the payment / fetch a fresh link.
+            <button type="button" onClick={refreshPayment} disabled={refreshing} className={`mt-6 ${BUTTON}`}>
+              {refreshing ? "Checking payment…" : "Refresh payment"}
             </button>
-          )}
+          ) : (
+            // No booking yet: create one and go to payment.
+            <button type="submit" disabled={submitting} className={`mt-6 ${BUTTON}`}>
+              {submitting ? "Creating booking…" : pending ? "Create booking · ₹1,499" : "Register & pay ₹1,499"}
+            </button>
+          ))}
         </form>
       </section>
     </Sheet>
