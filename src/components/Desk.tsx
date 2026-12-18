@@ -168,10 +168,11 @@ function RegistrationParchment() {
           ...EMPTY_DRAFT,
           name: p?.full_name ?? "",
           phone: p?.phone ?? "",
-          email: user.email ?? "",
           ...(status.status !== "unregistered" && status.details
             ? { ...status.details, size: status.details.size ?? "" }
             : {}),
+          // The ticket always goes to the signed-in account's email.
+          email: user.email ?? "",
         });
         setReg(status);
         if (status.status === "confirmed") {
@@ -262,13 +263,13 @@ function RegistrationParchment() {
               <input id="alumni-name" className={INPUT} type="text" required minLength={2} maxLength={120} autoComplete="name" value={draft.name} onChange={set("name")} />
             </Field>
             <Field id="alumni-year" label="Year of Graduation">
-              <input id="alumni-year" className={INPUT} type="text" inputMode="numeric" required pattern="\d{4}" title="4-digit year, e.g. 2019" maxLength={4} value={draft.yearOfPassing} onChange={set("yearOfPassing")} />
+              <input id="alumni-year" className={INPUT} type="text" inputMode="numeric" required pattern="(19[5-9]\d|20\d\d)" title="4-digit year, e.g. 2019" maxLength={4} value={draft.yearOfPassing} onChange={set("yearOfPassing")} />
             </Field>
             <Field id="alumni-phone" label="Contact Number">
               <input id="alumni-phone" className={INPUT} type="tel" required autoComplete="tel" pattern="[0-9+\-\s()]{8,20}" title="10-digit mobile number" value={draft.phone} onChange={set("phone")} />
             </Field>
             <Field id="alumni-email" label="Email Address">
-              <input id="alumni-email" className={INPUT} type="email" required autoComplete="email" value={draft.email} onChange={set("email")} />
+              <input id="alumni-email" className={INPUT} type="email" readOnly title="Your ticket is sent to your account email" value={draft.email} />
             </Field>
             <Field id="alumni-size" label="Welcome Kit Size">
               <select id="alumni-size" className={INPUT} required value={draft.size} onChange={set("size")}>
