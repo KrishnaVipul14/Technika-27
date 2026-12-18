@@ -108,8 +108,6 @@ export default function ContactPage() {
         <h2 id="contact-details" className={`${HAND} mb-3 text-4xl`}>Contact Us</h2>
         <ul className="space-y-2 text-sm">
           <li><a className="underline" href={`mailto:${festivalContact.email}`}>{festivalContact.email}</a></li>
-          <li>{festivalContact.supportName} · <a className="underline" href={`mailto:${festivalContact.supportEmail}`}>{festivalContact.supportEmail}</a> · <a className="underline" href={festivalContact.supportPhoneHref}>{festivalContact.supportPhone}</a></li>
-          <li>{festivalContact.merchantName} · <a className="underline" href={`mailto:${festivalContact.merchantEmail}`}>{festivalContact.merchantEmail}</a></li>
         </ul>
       </section>
 

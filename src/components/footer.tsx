@@ -236,7 +236,6 @@ export function Footer() {
                     <span>{festivalContact.address}</span>
                   </p>
                   <a className={linkClassName} href={`mailto:${festivalContact.email}`}>{festivalContact.email}</a>
-                  <a className={linkClassName} href={festivalContact.supportPhoneHref}>{festivalContact.supportPhone}</a>
 
                   <FooterActionLink
                     item={{
@@ -263,7 +262,6 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-8 text-xs tracking-[0.04em] text-zinc-500 sm:flex-row sm:items-center">
           <span>© 2027 Technika · BIT Patna.</span>
-          <span>Razorpay merchant · {festivalContact.merchantName}</span>
           <span className="inline-flex items-center gap-1.5 text-zinc-400">
             Made of code.{" "}
             <i className="font-serif italic text-zinc-300">Powered by ideas.</i>
