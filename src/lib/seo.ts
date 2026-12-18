@@ -77,11 +77,11 @@ export const pageSeo = {
       "Explore alumni registration details and browse the Technika '27 event registry at BIT Patna.",
     label: "Registrations",
   },
-  "/members": {
-    title: "Technika '27 Organising Team | BIT Patna",
+  "/accommodation": {
+    title: "Guest Quarters — Technika '27",
     description:
-      "Meet the organising council, student volunteers, web team, and faculty mentors behind Technika '27 at Birla Institute of Technology, Patna.",
-    label: "Members",
+      "Official Technika '27 accommodation details for visiting delegates and participants at BIT Patna.",
+    label: "Accommodation",
   },
   "/delegate": {
     title: "Technika '27 College Delegates | BIT Patna",
@@ -94,6 +94,12 @@ export const pageSeo = {
     description:
       "Explore the Technika '27 alumni reunion at BIT Patna and memories from earlier editions.",
     label: "Alumni",
+  },
+  "/merchandise": {
+    title: "Quartermaster's Trunk — Technika '27 Merchandise | BIT Patna",
+    description:
+      "Order official Technika '27 and BIT Mesra merchandise — jackets, t-shirts, and combo bundles from the Technika '27 Provisioners.",
+    label: "Merchandise",
   },
   "/contact": {
     title: "Technika '27 Contact & Campus | BIT Patna",
