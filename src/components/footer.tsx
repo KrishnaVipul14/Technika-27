@@ -35,7 +35,9 @@ const NAV_COLUMNS: {
     links: [
       { href: "/events", label: "Event registry" },
       { href: "/registrations", label: "Registrations" },
-      { href: "/members", label: "The inner sanctum" },
+      { href: "/merchandise", label: "Merchandise" },
+      { href: "/accommodation", label: "Guest quarters" },
+      { href: "/core", label: "Organising council" },
       { href: "/delegate", label: "Delegate enclave" },
       { href: "/alumni", label: "Hall of legacies" },
       { href: "/login", label: "Your common room" },
