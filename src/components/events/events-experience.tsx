@@ -43,27 +43,9 @@ import {
   GobletChalice,
 } from "./goblet-backdrop";
 import styles from "./events-experience.module.css";
+import { EventRegistration, EventRegistrationProvider } from "./event-registration";
 import { INPUT_LIMITS, cleanTyping } from "@/lib/input-safety";
 
-
-function EventRegistration({ event }: { event: EventData }) {
-  if (!event.externalRegistrationUrl) return <span>Registrations not opened</span>;
-
-  return (
-    <a
-      href={event.externalRegistrationUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={styles.registerLink}
-      aria-label={`Register for ${event.name}`}
-    >
-      Register
-      <span className={styles.seal} aria-hidden="true">
-        <Flame size={19} />
-      </span>
-    </a>
-  );
-}
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -414,6 +396,7 @@ export function EventsExperience() {
       <FlameProvider>
         <GobletBackdrop />
 
+        <EventRegistrationProvider>
         <main className={styles.main}>
           {/* ─── Hero: the Goblet ─── */}
           <section className={styles.hero} aria-labelledby="events-title">
@@ -585,6 +568,7 @@ export function EventsExperience() {
             />
           )}
         </AnimatePresence>
+        </EventRegistrationProvider>
       </FlameProvider>
     </div>
   );

@@ -1231,3 +1231,35 @@
     transform: none;
   }
 }
+
+.registrationNotice {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2rem, 68rem);
+  margin: 1rem auto 0;
+  color: #f7eedb;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.registrationNotice a,
+.registrationNotice button {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.registrationActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.registrationActions p {
+  flex-basis: 100%;
+}
+
+.registerLink:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}

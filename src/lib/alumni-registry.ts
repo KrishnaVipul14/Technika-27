@@ -78,9 +78,9 @@ const errorMessage = (data: unknown, fallback: string) => {
   return field || d?.message || fallback;
 };
 
-/** Current user's alumni registration; pending payments are re-checked server-side. */
-export async function getAlumniStatus(): Promise<AlumniStatus> {
-  const { ok, status, data } = await api<AlumniStatus>("/alumni/status");
+/** Current user's saved alumni registration. */
+export async function getAlumniStatus(signal?: AbortSignal): Promise<AlumniStatus> {
+  const { ok, status, data } = await api<AlumniStatus>("/alumni/status", { signal });
   if (status === 404) return { status: "unregistered" };
   if (!ok) throw new Error(errorMessage(data, "Could not load your registration."));
   return data;
@@ -96,15 +96,19 @@ export async function registerAlumni(draft: AlumniDraft): Promise<AlumniRegister
   return data;
 }
 
-/** Existing booking: syncs payment status; if unpaid, returns a fresh payment link. */
+/** Result of checking an existing booking, with a checkout link when requested. */
 export type AlumniRefreshResult = {
   status: "pending_payment" | "confirmed" | "failed";
   bookingId?: string;
   paymentUrl?: string;
+  ticketId?: string;
 };
 
-export async function refreshAlumniPayment(): Promise<AlumniRefreshResult> {
-  const { ok, data } = await api<AlumniRefreshResult>("/alumni/refresh", { method: "POST" });
+export async function refreshAlumniPayment(action: "status" | "resume"): Promise<AlumniRefreshResult> {
+  const { ok, data } = await api<AlumniRefreshResult>("/alumni/refresh", {
+    method: "POST",
+    body: JSON.stringify({ action }),
+  });
   if (!ok) throw new Error(errorMessage(data, "Could not refresh the payment status."));
   return data;
 }
