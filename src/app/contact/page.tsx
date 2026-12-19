@@ -3,8 +3,13 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Bird,
+  CalendarDays,
   Compass,
+  Globe,
   MapPin,
+  Megaphone,
+  Music,
+  Phone,
   Shield,
   Sparkles,
   Trophy,
@@ -53,6 +58,49 @@ const CONTACT_DESKS = [
     href: "/core",
     cta: "Meet the council",
     Icon: Shield,
+  },
+] as const;
+
+const CONTACT_LEADS = [
+  {
+    name: "Krish Agarwal",
+    role: "Website · Tech Lead",
+    solves: "the website, logins, registration issues, and broken pages",
+    phone: festivalContact.techleadPhone,
+    href: festivalContact.techleadPhoneHref,
+    Icon: Globe,
+  },
+  {
+    name: "Kanishk Jain",
+    role: "Events · Event Lead",
+    solves: "event schedules, rules, eligibility, and competition details",
+    phone: festivalContact.eventleadPhone,
+    href: festivalContact.eventleadPhoneHref,
+    Icon: CalendarDays,
+  },
+  {
+    name: "Anjali Singh",
+    role: "Venue · Event Lead",
+    solves: "venue locations, campus directions, and venue timings",
+    phone: festivalContact.eventlead2Phone,
+    href: festivalContact.eventlead2PhoneHref,
+    Icon: MapPin,
+  },
+  {
+    name: "Aditi Shrivastava",
+    role: "Cultural · Cultural Lead",
+    solves: "cultural events, performances, and cultural competitions",
+    phone: festivalContact.culturalleadPhone,
+    href: festivalContact.culturalleadPhoneHref,
+    Icon: Music,
+  },
+  {
+    name: "Ahsan Ali",
+    role: "Publicity · Publicity Lead",
+    solves: "announcements, promotions, and publicity",
+    phone: festivalContact.publicityleadPhone,
+    href: festivalContact.publicityleadPhoneHref,
+    Icon: Megaphone,
   },
 ] as const;
 
@@ -105,58 +153,40 @@ export default function ContactPage() {
       </header>
 
      
-<section className="mx-auto mb-8 max-w-2xl px-5" aria-labelledby="contact-details">
-  <h2 id="contact-details" className={`${HAND} mb-3 text-4xl`}>
-    Contact Us
-  </h2>
-
-  <div className="overflow-hidden rounded-xl border border-white/15 bg-white/[0.03]">
-    <div className="border-b border-white/10 px-4 py-3">
-      <a className="text-sm font-medium underline underline-offset-4 decoration-white/40 hover:decoration-white" href={`mailto:${festivalContact.email}`}>
-        {festivalContact.email}
-      </a>
-    </div>
-
-    <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-      <div className="border-b border-white/10 p-4">
-        <p className="mb-1 text-sm font-semibold">{festivalContact.supportName} <span className="text-xs font-normal opacity-50">/ Support</span></p>
-        <a className="block break-all text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={`mailto:${festivalContact.supportEmail}`}>{festivalContact.supportEmail}</a>
-        {/* <a className="mt-1 block text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={festivalContact.supportPhoneHref}>{festivalContact.supportPhone}</a> */}
-      </div>
-
-      <div className="border-b border-white/10 p-4">
-        <p className="mb-1 text-sm font-semibold">{festivalContact.merchantName} <span className="text-xs font-normal opacity-50">/ Support</span></p>
-        <a className="break-all text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={`mailto:${festivalContact.merchantEmail}`}>{festivalContact.merchantEmail}</a>
-      </div>
-
-      <div className="border-b border-white/10 p-4">
-        <p className="mb-1 text-sm font-semibold">{festivalContact.eventleadName} <span className="text-xs font-normal opacity-50">/ Event Lead</span></p>
-        <a className="text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={festivalContact.eventleadPhoneHref}>{festivalContact.eventleadPhone}</a>
-      </div>
-
-      <div className="border-b border-white/10 p-4">
-        <p className="mb-1 text-sm font-semibold">{festivalContact.eventlead2Name} <span className="text-xs font-normal opacity-50">/ Event Lead</span></p>
-        <a className="text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={festivalContact.eventlead2PhoneHref}>{festivalContact.eventlead2Phone}</a>
-      </div>
-
-      <div className="border-b border-white/10 p-4">
-        <p className="mb-1 text-sm font-semibold">{festivalContact.culturalleadName} <span className="text-xs font-normal opacity-50">/ Cultural Lead</span></p>
-        <a className="text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={festivalContact.culturalleadPhoneHref}>{festivalContact.culturalleadPhone}</a>
-      </div>
-
-      <div className="border-b border-white/10 p-4">
-        <p className="mb-1 text-sm font-semibold">{festivalContact.techleadName} <span className="text-xs font-normal opacity-50">/ Tech Lead</span></p>
-        <a className="text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={festivalContact.techleadPhoneHref}>{festivalContact.techleadPhone}</a>
-      </div>
-
-      <div className="p-4">
-        <p className="mb-1 text-sm font-semibold">{festivalContact.publicityleadName} <span className="text-xs font-normal opacity-50">/ Publicity Lead</span></p>
-        <a className="text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={festivalContact.publicityleadPhoneHref}>{festivalContact.publicityleadPhone}</a>
-      </div>
-    </div>
-  </div>
-</section>
-
+<section className="mx-auto mb-12 max-w-5xl px-4 sm:px-6" aria-labelledby="contact-details">
+        <h2 id="contact-details" className={`${HAND} text-4xl sm:text-5xl`}>
+          Contact Us
+        </h2>
+        <p className={`mt-2 max-w-xl text-sm sm:text-base ${SOFT}`}>
+          Not sure who to ask? Reach the lead who can solve it fastest.
+        </p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {CONTACT_LEADS.map(({ name, role, solves, phone, href, Icon }, i) => (
+            <Rise key={name} delay={i * 0.06}>
+              <article className="flex h-full flex-col rounded-xl border border-[color:var(--gold-soft)] bg-white/[0.03] p-5 sm:p-6">
+                <Icon size={22} strokeWidth={1.3} className="text-[color:var(--gold)]" />
+                <p className="mt-4 text-xs text-[color:var(--gold)]">{role}</p>
+                <h3 className={`${HAND} mt-1 text-3xl leading-none`}>{name}</h3>
+                <p className={`mt-3 flex-1 text-sm leading-relaxed ${SOFT}`}>
+                  Ask about {solves}.
+                </p>
+                <a
+                  className="mt-4 inline-flex w-fit items-center gap-2 text-sm underline underline-offset-4 hover:text-[color:var(--gold)]"
+                  href={href}
+                >
+                  <Phone size={14} /> {phone}
+                </a>
+              </article>
+            </Rise>
+          ))}
+        </div>
+        <p className={`mt-6 text-sm ${SOFT}`}>
+          General enquiries:{" "}
+          <a className="underline underline-offset-4 hover:text-white" href={`mailto:${festivalContact.email}`}>
+            {festivalContact.email}
+          </a>
+        </p>
+      </section>
 
       {/* Form on parchment */}
       <section className="mx-auto max-w-2xl px-4 sm:px-6">

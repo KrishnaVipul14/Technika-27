@@ -29,5 +29,5 @@ export const festivalContact = {
 
   publicityleadName: "Ahsan Ali",
   publicityleadPhone: "+91 62008 22530",
-  publicityleadPhoneHref: "+916200822530"
+  publicityleadPhoneHref: "tel:+916200822530"
 };
