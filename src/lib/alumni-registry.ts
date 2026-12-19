@@ -6,7 +6,6 @@ export type AlumniDraft = {
   yearOfPassing: string;
   phone: string;
   email: string;
-  size?: string;
 };
 
 /** Reusable type for event registration data (uses same structure as alumni) */
@@ -16,12 +15,6 @@ export type AlumniProfileResult =
   | { status: "ready"; profile: { full_name: string | null; phone: string | null } }
   | { status: "missing" }
   | { status: "unavailable" };
-
-export const alumniIntegrations = {
-  merchandise: {
-    sizes: ["XS", "S", "M", "L", "XL", "XXL"] as readonly string[],
-  },
-} as const;
 
 /** Read only existing columns, filtered to the AuthProvider user's own profile. */
 export async function readAlumniProfile(userId: string, signal: AbortSignal): Promise<AlumniProfileResult> {
@@ -97,7 +90,7 @@ export async function getAlumniStatus(): Promise<AlumniStatus> {
 export async function registerAlumni(draft: AlumniDraft): Promise<AlumniRegisterResult> {
   const { ok, data } = await api<AlumniRegisterResult>("/alumni/register", {
     method: "POST",
-    body: JSON.stringify({ ...draft, size: draft.size || null }),
+    body: JSON.stringify(draft),
   });
   if (!ok) throw new Error(errorMessage(data, "Registration failed. Please try again."));
   return data;
