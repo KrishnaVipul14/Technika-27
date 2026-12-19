@@ -371,15 +371,15 @@ export const publicityTeam: CoreMember[] = [
     gradient: "linear-gradient(145deg, #673AB7, #FF4081)",
     url: "https://www.instagram.com/_rupali.sharmaa_/",
   },
-  {
-    image: "https://i.ibb.co/B5pXpSsH/Sakshi-Arya.jpg",
-    title: "Sakshi",
-    subtitle: "CO-HEAD",
-    handle: "@sakshiyaar._",
-    borderColor: "#F44336",
-    gradient: "linear-gradient(145deg, #F44336, #FFEB3B)",
-    url: "https://www.instagram.com/sakshiyaar._/",
-  },
+  // {
+  //   image: "https://i.ibb.co/B5pXpSsH/Sakshi-Arya.jpg",
+  //   title: "Sakshi",
+  //   subtitle: "CO-HEAD",
+  //   handle: "@sakshiyaar._",
+  //   borderColor: "#F44336",
+  //   gradient: "linear-gradient(145deg, #F44336, #FFEB3B)",
+  //   url: "https://www.instagram.com/sakshiyaar._/",
+  // },
 ];
 
 // PRESS & MEDIA TEAM
@@ -615,15 +615,15 @@ export const hospitalityTeam: CoreMember[] = [
     gradient: "linear-gradient(145deg, #3498DB, #E74C3C)",
     url: "https://www.instagram.com/shubhankar_jha_18/",
   },
-  {
-    image: "https://i.ibb.co/3YvvGycB/Ashish-Pandit.jpg",
-    title: "Ashish Pandit",
-    subtitle: "CO-HEAD",
-    handle: "@panditashish264",
-    borderColor: "#F1C40F",
-    gradient: "linear-gradient(145deg, #F1C40F, #2ECC71)",
-    url: "https://www.instagram.com/panditashish264/",
-  },
+  // {
+  //   image: "https://i.ibb.co/3YvvGycB/Ashish-Pandit.jpg",
+  //   title: "Ashish Pandit",
+  //   subtitle: "CO-HEAD",
+  //   handle: "@panditashish264",
+  //   borderColor: "#F1C40F",
+  //   gradient: "linear-gradient(145deg, #F1C40F, #2ECC71)",
+  //   url: "https://www.instagram.com/panditashish264/",
+  // },
   {
     image: "https://i.ibb.co/whMZ2xGb/Yash-Kumar-Sinha.webp",
     title: "Yash Kumar Sinha",

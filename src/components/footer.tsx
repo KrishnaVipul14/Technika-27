@@ -236,7 +236,7 @@ export function Footer() {
                     <span>{festivalContact.address}</span>
                   </p>
                   <a className={linkClassName} href={`mailto:${festivalContact.email}`}>{festivalContact.email}</a>
-                  <a className={linkClassName} href={festivalContact.supportPhoneHref}>{festivalContact.supportPhone}</a>
+                  {/* <a className={linkClassName} href={festivalContact.supportPhoneHref}>{festivalContact.supportPhone}</a> */}
 
                   <FooterActionLink
                     item={{

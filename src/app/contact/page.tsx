@@ -104,14 +104,59 @@ export default function ContactPage() {
         </Rise>
       </header>
 
-      <section className="mx-auto mb-8 max-w-2xl px-5" aria-labelledby="contact-details">
-        <h2 id="contact-details" className={`${HAND} mb-3 text-4xl`}>Contact Us</h2>
-        <ul className="space-y-2 text-sm">
-          <li><a className="underline" href={`mailto:${festivalContact.email}`}>{festivalContact.email}</a></li>
-          <li>{festivalContact.supportName} · <a className="underline" href={`mailto:${festivalContact.supportEmail}`}>{festivalContact.supportEmail}</a> · <a className="underline" href={festivalContact.supportPhoneHref}>{festivalContact.supportPhone}</a></li>
-          <li>{festivalContact.merchantName} · <a className="underline" href={`mailto:${festivalContact.merchantEmail}`}>{festivalContact.merchantEmail}</a></li>
-        </ul>
-      </section>
+     
+<section className="mx-auto mb-8 max-w-2xl px-5" aria-labelledby="contact-details">
+  <h2 id="contact-details" className={`${HAND} mb-3 text-4xl`}>
+    Contact Us
+  </h2>
+
+  <div className="overflow-hidden rounded-xl border border-white/15 bg-white/[0.03]">
+    <div className="border-b border-white/10 px-4 py-3">
+      <a className="text-sm font-medium underline underline-offset-4 decoration-white/40 hover:decoration-white" href={`mailto:${festivalContact.email}`}>
+        {festivalContact.email}
+      </a>
+    </div>
+
+    <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+      <div className="border-b border-white/10 p-4">
+        <p className="mb-1 text-sm font-semibold">{festivalContact.supportName} <span className="text-xs font-normal opacity-50">/ Support</span></p>
+        <a className="block break-all text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={`mailto:${festivalContact.supportEmail}`}>{festivalContact.supportEmail}</a>
+        {/* <a className="mt-1 block text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={festivalContact.supportPhoneHref}>{festivalContact.supportPhone}</a> */}
+      </div>
+
+      <div className="border-b border-white/10 p-4">
+        <p className="mb-1 text-sm font-semibold">{festivalContact.merchantName} <span className="text-xs font-normal opacity-50">/ Support</span></p>
+        <a className="break-all text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={`mailto:${festivalContact.merchantEmail}`}>{festivalContact.merchantEmail}</a>
+      </div>
+
+      <div className="border-b border-white/10 p-4">
+        <p className="mb-1 text-sm font-semibold">{festivalContact.eventleadName} <span className="text-xs font-normal opacity-50">/ Event Lead</span></p>
+        <a className="text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={festivalContact.eventleadPhoneHref}>{festivalContact.eventleadPhone}</a>
+      </div>
+
+      <div className="border-b border-white/10 p-4">
+        <p className="mb-1 text-sm font-semibold">{festivalContact.eventlead2Name} <span className="text-xs font-normal opacity-50">/ Event Lead</span></p>
+        <a className="text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={festivalContact.eventlead2PhoneHref}>{festivalContact.eventlead2Phone}</a>
+      </div>
+
+      <div className="border-b border-white/10 p-4">
+        <p className="mb-1 text-sm font-semibold">{festivalContact.culturalleadName} <span className="text-xs font-normal opacity-50">/ Cultural Lead</span></p>
+        <a className="text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={festivalContact.culturalleadPhoneHref}>{festivalContact.culturalleadPhone}</a>
+      </div>
+
+      <div className="border-b border-white/10 p-4">
+        <p className="mb-1 text-sm font-semibold">{festivalContact.techleadName} <span className="text-xs font-normal opacity-50">/ Tech Lead</span></p>
+        <a className="text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={festivalContact.techleadPhoneHref}>{festivalContact.techleadPhone}</a>
+      </div>
+
+      <div className="p-4">
+        <p className="mb-1 text-sm font-semibold">{festivalContact.publicityleadName} <span className="text-xs font-normal opacity-50">/ Publicity Lead</span></p>
+        <a className="text-xs opacity-75 underline underline-offset-4 hover:opacity-100" href={festivalContact.publicityleadPhoneHref}>{festivalContact.publicityleadPhone}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 
       {/* Form on parchment */}
       <section className="mx-auto max-w-2xl px-4 sm:px-6">
