@@ -15,6 +15,7 @@ import {
 import { festival } from "@/lib/festival";
 import { getSupabase } from "@/lib/supabase/client";
 import {
+  alumniIntegrations,
   getAlumniStatus,
   getAlumniTicket,
   readAlumniProfile,
@@ -138,7 +139,7 @@ function Field({
   );
 }
 
-const EMPTY_DRAFT: AlumniDraft = { name: "", yearOfPassing: "", phone: "", email: "" };
+const EMPTY_DRAFT: AlumniDraft = { name: "", yearOfPassing: "", phone: "", email: "", size: "" };
 const BUTTON =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-[#f2d6a2]/60 bg-[#7a1f1d] px-5 py-2.5 font-jakarta text-sm font-semibold text-[#faf2e1] transition hover:bg-[#8e2422] disabled:opacity-60";
 const NOTICE =
@@ -174,7 +175,7 @@ function RegistrationParchment() {
           name: p?.full_name ?? "",
           phone: p?.phone ?? "",
           ...(status.status !== "unregistered" && status.details
-            ? status.details
+            ? { ...status.details, size: status.details.size ?? "" }
             : {}),
           // The ticket always goes to the signed-in account's email.
           email: userEmail,
@@ -280,7 +281,7 @@ function RegistrationParchment() {
           <p className="text-xl font-semibold text-[#faf2e1]">₹1,499 (INR)</p>
           <ul className="mt-2 list-disc pl-5">
             <li>Festival access</li>
-            <li>Welcome kit</li>
+            <li>Welcome kit: Technika ’27 apparel in your size</li>
             <li>Alumni meet/dinner</li>
           </ul>
         </div>
@@ -299,6 +300,14 @@ function RegistrationParchment() {
             </Field>
             <Field id="alumni-email" label="Email Address">
               <input id="alumni-email" className={INPUT} type="email" readOnly title="Your ticket is sent to your account email" value={draft.email} />
+            </Field>
+            <Field id="alumni-size" label="Welcome Kit Size">
+              <select id="alumni-size" className={INPUT} required value={draft.size} onChange={set("size")}>
+                <option value="">Choose your size</option>
+                {alumniIntegrations.merchandise.sizes.map((size) => (
+                  <option key={size}>{size}</option>
+                ))}
+              </select>
             </Field>
           </fieldset>
 
