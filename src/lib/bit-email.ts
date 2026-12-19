@@ -1,14 +1,13 @@
 /**
  * Matches BIT Patna student emails: an optional programme prefix, the Patna
- * campus roll number `15xxx`, a two-digit batch year, and the official
- * `bitmesra.ac.in` domain (the `birmesra` spelling seen on some issued IDs is
- * accepted too for .2x), e.g. `15001.24@bitmesra.ac.in`, `btech15042.25@bitmesra.ac.in`.
- * Programme-prefixed .1x addresses on the official domain also qualify.
+ * campus roll number `15xxx`, a `.2x` batch year, and the official
+ * `bitmesra.ac.in` domain, e.g. `15001.24@bitmesra.ac.in`, `btech15042.25@bitmesra.ac.in`.
+ * `.1x` batches and the `birmesra` spelling are not accepted.
  *
  * The domain is anchored to the end of the address so look-alike domains such
  * as `x15001.24@bitmesra.example.com` are never treated as BIT students.
  */
-export const BIT_EMAIL_REGEX = /^(?:[a-z]*15\d{3}\.2\d@bi[tr]mesra|[a-z]+15\d{3}\.1\d@bitmesra)\.ac\.in$/i;
+export const BIT_EMAIL_REGEX = /^[a-z]*15\d{3}\.2\d@bitmesra\.ac\.in$/i;
 
 /**
  * Individually approved addresses that should be treated as BIT Patna students

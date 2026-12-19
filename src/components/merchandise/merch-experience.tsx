@@ -106,7 +106,7 @@ const PRODUCTS: readonly MerchProduct[] = [
     kicker: "Winter outerwear",
     title: "Official Bit Mesra Jacket",
     tagline: "Full-zip winter jacket with crest & campus emblem.",
-    price: null,
+    price: 999,
     originalPrice: null,
     icon: Shirt,
     images: [

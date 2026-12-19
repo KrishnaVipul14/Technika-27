@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { INPUT_LIMITS, cleanTyping } from "@/lib/input-safety";
 import {
   ArrowDown,
@@ -519,9 +520,12 @@ function EventDetailPanel({
         <div><dt><CalendarDays size={14} /> Schedule</dt><dd>{formatSchedule(event)}<small>Final timings will appear when published.</small></dd></div>
         <div>
           <dt><Info size={14} /> Registration</dt>
-          <dd>{event.registrationUrl ? (
-            <a href={event.registrationUrl} target="_blank" rel="noopener noreferrer" className="underline">Register</a>
-          ) : "Registrations not opened"}</dd>
+          <dd>
+            <Link href="/events" className="underline">Browse event registration</Link>
+            {event.registrationUrl && (
+              <small><a href={event.registrationUrl} target="_blank" rel="noopener noreferrer" className="underline">Register on Unstop</a></small>
+            )}
+          </dd>
         </div>
       </dl>
       <div className="map-detail-actions">

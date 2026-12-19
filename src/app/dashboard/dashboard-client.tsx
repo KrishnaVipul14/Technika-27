@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   useEffect,
   useState,
-  type ComponentType,
   type CSSProperties,
 } from "react";
 import {
@@ -30,6 +29,7 @@ import {
   Feather,
   Flame,
   Gamepad2,
+  Music,
   GraduationCap,
   Leaf,
   Mail,
@@ -39,10 +39,10 @@ import {
   ShieldCheck,
   Sparkles,
   Sun,
-  Trophy,
   User,
   WandSparkles,
 } from "lucide-react";
+import { useRegisteredEvents } from "@/components/events/use-registered-events";
 import { useHouse } from "@/components/house-provider";
 import { useRegistrationArrival } from "@/components/registration-arrival";
 import type { AssignedHouse } from "@/lib/common-room/types";
@@ -162,20 +162,7 @@ const chambers = [
   },
 ] as const;
 
-/* ── Registered events: UI-only. Replace with real data once backend is ready.
-      Set to [] to preview the empty state. ── */
-interface RegisteredEvent {
-  id: string;
-  title: string;
-  category: string;
-  when: string;
-  venue: string;
-  status: "confirmed" | "pending";
-  Icon: ComponentType<{ size?: number; className?: string }>;
-}
-
-// TODO(backend): fetch from the user's registrations and pass via props.
-const registeredEvents: RegisteredEvent[] = [];
+const categoryIcons = { Technical: Code2, Cultural: Music, Fun: Gamepad2 };
 
 /* ───────────────────────── Background ───────────────────────── */
 
@@ -435,6 +422,7 @@ export default function DashboardClient({
   const { house: contextHouse, setHouse } = useHouse();
   const { enterCommonRoom } = useRegistrationArrival();
   const prefersReduced = useReducedMotion() === true;
+  const { loading: registrationsLoading, error: registrationsError, registrations: registeredEvents } = useRegisteredEvents(userId);
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   const dbHouse = houseFromValue(profile.house);
@@ -695,7 +683,7 @@ export default function DashboardClient({
                   Your Registered Events
                 </h2>
                 <span className="rounded-full border border-brand-border/60 bg-brand-soft px-2.5 py-0.5 font-jakarta text-[11px] font-semibold text-fg-brand">
-                  {registeredEvents.length}
+                  {registrationsLoading || registrationsError ? "—" : registeredEvents.length}
                 </span>
               </div>
               <Link
@@ -710,7 +698,11 @@ export default function DashboardClient({
               </Link>
             </div>
 
-            {registeredEvents.length === 0 ? (
+            {registrationsLoading || registrationsError ? (
+              <p role="status" className="font-jakarta text-sm text-zinc-400">
+                {registrationsLoading ? "Loading your registered events…" : "Could not load your registered events. Refresh to try again."}
+              </p>
+            ) : registeredEvents.length === 0 ? (
               <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-white/15 px-6 py-10 text-center">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-brand-border bg-brand-soft text-fg-brand">
                   <ScrollText size={20} />
@@ -736,8 +728,12 @@ export default function DashboardClient({
                 viewport={VIEW}
                 className="flex flex-col gap-3"
               >
-                {registeredEvents.map(
-                  ({ id, title, category, when, venue, status, Icon }) => (
+                {registeredEvents.map(({ id, event, status }) => {
+                  const Icon = event ? categoryIcons[event.category] : ScrollText;
+                  const schedule = event && [event.date, event.time]
+                    .filter((value) => value !== "TBD")
+                    .join(" · ");
+                  return (
                     <motion.li key={id} variants={fadeUp}>
                       <Link
                         href="/events"
@@ -749,25 +745,25 @@ export default function DashboardClient({
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                             <h3 className="truncate font-cinzel text-base text-[#f5efe2] transition-colors group-hover:text-fg-brand">
-                              {title}
+                              {event?.name ?? id}
                             </h3>
                             <span className="font-jakarta text-[9.5px] uppercase tracking-[0.18em] text-zinc-500">
-                              {category}
+                              {event?.category}
                             </span>
                           </div>
                           <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 font-jakarta text-xs text-zinc-400">
                             <span className="inline-flex items-center gap-1.5">
                               <Clock size={12} className="text-fg-brand" />
-                              {when}
+                              {schedule || "Schedule TBD"}
                             </span>
                             <span className="inline-flex items-center gap-1.5">
                               <MapPin size={12} className="text-fg-brand" />
-                              {venue}
+                              {event?.venue ?? "Venue TBD"}
                             </span>
                           </div>
                         </div>
                         <span
-                          className={`hidden shrink-0 rounded-full border px-2.5 py-1 font-jakarta text-[10px] font-semibold uppercase tracking-wider sm:inline-block ${
+                          className={`shrink-0 rounded-full border px-2.5 py-1 font-jakarta text-[10px] font-semibold uppercase tracking-wider ${
                             status === "confirmed"
                               ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-300"
                               : "border-amber-400/30 bg-amber-500/10 text-amber-300"
@@ -781,8 +777,8 @@ export default function DashboardClient({
                         />
                       </Link>
                     </motion.li>
-                  ),
-                )}
+                  );
+                })}
               </motion.ul>
             )}
           </motion.div>

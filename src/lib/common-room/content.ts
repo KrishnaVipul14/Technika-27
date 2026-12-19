@@ -41,7 +41,6 @@ export const unavailableSources = {
   announcements: { status: "unavailable", message: "No announcement source is connected yet. Published notices will appear here when the organisers provide them." },
   schedule: { status: "unavailable", message: "The official Technika ’27 schedule has not been connected. No dates here should be treated as confirmed." },
   workshops: { status: "unavailable", message: "Workshop information and event updates are awaiting an official source." },
-  registrations: { status: "unavailable", message: "Registration records are not connected. This is not a statement that you have no registrations." },
   history: { status: "unavailable", message: "Participation history is not available from the current account service." },
   prefects: { status: "unavailable", message: "House prefect information has not been published." },
   achievements: { status: "unavailable", message: "Public achievements and profile photographs are not provided by the current directory." },

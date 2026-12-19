@@ -3,8 +3,13 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Bird,
+  CalendarDays,
   Compass,
+  Globe,
   MapPin,
+  Megaphone,
+  Music,
+  Phone,
   Shield,
   Sparkles,
   Trophy,
@@ -56,6 +61,49 @@ const CONTACT_DESKS = [
   },
 ] as const;
 
+const CONTACT_LEADS = [
+  {
+    name: "Krish Agarwal",
+    role: "Website · Tech Lead",
+    solves: "the website, logins, registration issues, and broken pages",
+    phone: festivalContact.techleadPhone,
+    href: festivalContact.techleadPhoneHref,
+    Icon: Globe,
+  },
+  {
+    name: "Kanishk Jain",
+    role: "Events · Event Lead",
+    solves: "event schedules, rules, eligibility, and competition details",
+    phone: festivalContact.eventleadPhone,
+    href: festivalContact.eventleadPhoneHref,
+    Icon: CalendarDays,
+  },
+  {
+    name: "Anjali Singh",
+    role: "Venue · Event Lead",
+    solves: "venue locations, campus directions, and venue timings",
+    phone: festivalContact.eventlead2Phone,
+    href: festivalContact.eventlead2PhoneHref,
+    Icon: MapPin,
+  },
+  {
+    name: "Aditi Shrivastava",
+    role: "Cultural · Cultural Lead",
+    solves: "cultural events, performances, and cultural competitions",
+    phone: festivalContact.culturalleadPhone,
+    href: festivalContact.culturalleadPhoneHref,
+    Icon: Music,
+  },
+  {
+    name: "Ahsan Ali",
+    role: "Publicity · Publicity Lead",
+    solves: "announcements, promotions, and publicity",
+    phone: festivalContact.publicityleadPhone,
+    href: festivalContact.publicityleadPhoneHref,
+    Icon: Megaphone,
+  },
+] as const;
+
 const DISPATCH_FAQS = [
   {
     q: "How does the Owlery dispatch work?",
@@ -104,13 +152,40 @@ export default function ContactPage() {
         </Rise>
       </header>
 
-      <section className="mx-auto mb-8 max-w-2xl px-5" aria-labelledby="contact-details">
-        <h2 id="contact-details" className={`${HAND} mb-3 text-4xl`}>Contact Us</h2>
-        <ul className="space-y-2 text-sm">
-          <li><a className="underline" href={`mailto:${festivalContact.email}`}>{festivalContact.email}</a></li>
-          <li>{festivalContact.supportName} · <a className="underline" href={`mailto:${festivalContact.supportEmail}`}>{festivalContact.supportEmail}</a> · <a className="underline" href={festivalContact.supportPhoneHref}>{festivalContact.supportPhone}</a></li>
-          <li>{festivalContact.merchantName} · <a className="underline" href={`mailto:${festivalContact.merchantEmail}`}>{festivalContact.merchantEmail}</a></li>
-        </ul>
+     
+<section className="mx-auto mb-12 max-w-5xl px-4 sm:px-6" aria-labelledby="contact-details">
+        <h2 id="contact-details" className={`${HAND} text-4xl sm:text-5xl`}>
+          Contact Us
+        </h2>
+        <p className={`mt-2 max-w-xl text-sm sm:text-base ${SOFT}`}>
+          Not sure who to ask? Reach the lead who can solve it fastest.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          {CONTACT_LEADS.map(({ name, role, solves, phone, href, Icon }, i) => (
+            <Rise key={name} delay={i * 0.06} className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)]">
+              <article className="flex h-full flex-col rounded-xl border border-[color:var(--gold-soft)] bg-white/[0.03] p-5 sm:p-6">
+                <Icon size={22} strokeWidth={1.3} className="text-[color:var(--gold)]" />
+                <p className="mt-4 text-xs text-[color:var(--gold)]">{role}</p>
+                <h3 className={`${HAND} mt-1 text-3xl leading-none`}>{name}</h3>
+                <p className={`mt-3 flex-1 text-sm leading-relaxed ${SOFT}`}>
+                  Ask about {solves}.
+                </p>
+                <a
+                  className="mt-4 inline-flex w-fit items-center gap-2 text-sm underline underline-offset-4 hover:text-[color:var(--gold)]"
+                  href={href}
+                >
+                  <Phone size={14} /> {phone}
+                </a>
+              </article>
+            </Rise>
+          ))}
+        </div>
+        <p className={`mt-6 text-sm ${SOFT}`}>
+          General enquiries:{" "}
+          <a className="underline underline-offset-4 hover:text-white" href={`mailto:${festivalContact.email}`}>
+            {festivalContact.email}
+          </a>
+        </p>
       </section>
 
       {/* Form on parchment */}
