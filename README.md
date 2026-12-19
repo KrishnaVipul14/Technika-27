@@ -47,6 +47,28 @@ The site displays **8–10 January 2027** and **BIT Patna, Bihar**. Update the s
 
 The castle sequence uses separate desktop and mobile frame sources. Configure `NEXT_PUBLIC_CDN_BASE` or `NEXT_PUBLIC_CDN_BASE_MOBILE` to override the defaults in [`src/lib/config.ts`](src/lib/config.ts).
 
+## Delegate portal and accommodation
+
+`/delegate`, `/delegate-registration` and `/delegate-group-registration` (individual pass, group rooms) and `/accommodation` are fully built but show **coming soon** until switched on. BIT Patna students always see an offline-pass notice instead (`src/lib/entitlements.ts`).
+
+Payments go through the backend (`NEXT_PUBLIC_API_URL`) and Eventrr:
+
+- **Delegate pass:** ₹699 per person, no discounts. A group room is paid once by its captain for every member and holds at most 10 delegates.
+- **Accommodation:** ₹1,499 per person for 3 nights with meals (as in 2K25). Not for BIT Patna students or paid alumni.
+
+The prices shown here (`src/lib/delegate/config.ts`, `src/lib/accommodation.ts`) are display only; the backend charges the Eventrr ticket prices, so keep them in sync.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_DELEGATE_PORTAL=open` | Replace the delegate coming-soon pages with the live portal. |
+| `NEXT_PUBLIC_ACCOMMODATION_PORTAL=open` | Replace the accommodation coming-soon page with booking. |
+| `NEXT_PUBLIC_DELEGATE_API_URL` | Optional: a different backend for the delegate portal (defaults to `NEXT_PUBLIC_API_URL`). |
+| `NEXT_PUBLIC_DELEGATE_API=mock` | Local testing only: an in-browser mock answers every delegate request (ignored in production builds). |
+
+The committed `.env.development` opens both portals for `npm run dev` only. Production builds keep showing "coming soon" until the variables are set in Vercel. In mock mode, joining any unknown 15-character room code creates a demo room. Reset the mock with `localStorage.removeItem("technika27_delegate_mock")`.
+
+Backend endpoints and rules: see the backend README (Delegate, Accommodation).
+
 ## Checks
 
 ```bash

@@ -1,4 +1,5 @@
 import { getSupabase } from "@/lib/supabase/client";
+import { api, errorMessage } from "@/lib/backend-api";
 
 /** Form values sent to POST /alumni/register on the backend. */
 export type AlumniDraft = {
@@ -49,46 +50,22 @@ export async function readAlumniProfile(userId: string, signal: AbortSignal): Pr
 
 /* ── Backend (Render) API. Registration and payment are handled server-side. ── */
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
-
 export type AlumniStatus =
-  | { status: "unregistered" }
+  /** `blocked`: why this user can't register (e.g. holds a delegate pass). */
+  | { status: "unregistered"; blocked?: string }
   | { status: "pending_payment" | "confirmed" | "failed"; details?: AlumniDraft; bookingId?: string; paymentUrl?: string };
 
 export type AlumniRegisterResult =
   | { status: "pending_payment"; bookingId: string; paymentUrl: string }
   | { status: "confirmed"; message?: string };
 
-async function api<T>(path: string, init?: RequestInit): Promise<{ ok: boolean; status: number; data: T }> {
-  if (!API_URL) throw new Error("Registration is not available right now.");
-  const client = getSupabase();
-  const token = client ? (await client.auth.getSession()).data.session?.access_token : undefined;
-  if (!token) throw new Error("Please sign in again.");
-
-  let res: Response;
-  try {
-    res = await fetch(`${API_URL}${path}`, {
-      ...init,
-      cache: "no-store",
-      headers: { Authorization: `Bearer ${token}`, ...(init?.body ? { "Content-Type": "application/json" } : {}) },
-    });
-  } catch {
-    throw new Error("Could not reach the server. Please try again.");
-  }
-  const data = await res.json().catch(() => ({}));
-  return { ok: res.ok, status: res.status, data: data as T };
-}
-
-const errorMessage = (data: unknown, fallback: string) => {
-  const d = data as { message?: string; details?: { fieldErrors?: Record<string, string[]> } };
-  const field = Object.values(d?.details?.fieldErrors ?? {}).flat()[0];
-  return field || d?.message || fallback;
-};
-
 /** Current user's alumni registration; pending payments are re-checked server-side. */
 export async function getAlumniStatus(): Promise<AlumniStatus> {
   const { ok, status, data } = await api<AlumniStatus>("/alumni/status");
-  if (status === 404) return { status: "unregistered" };
+  if (status === 404) {
+    const blocked = (data as { blocked?: unknown })?.blocked;
+    return { status: "unregistered", ...(typeof blocked === "string" && blocked && { blocked }) };
+  }
   if (!ok) throw new Error(errorMessage(data, "Could not load your registration."));
   return data;
 }

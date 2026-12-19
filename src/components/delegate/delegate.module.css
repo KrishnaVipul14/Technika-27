@@ -1,0 +1,149 @@
+/*
+ * Delegate portal additions. The chamber, desk, parchment, fields and wax
+ * button come from alumni-registry.module.css so both portals share one look;
+ * this file only adds the pieces the delegate flows need, in the same palette.
+ */
+
+.letter { transform: rotate(-1deg); }
+
+/* Hero emblem: the Technika wax seal (no external image needed). */
+.heroSeal { display: grid; place-items: center; filter: drop-shadow(0 0 22px #cf9e4c33); }
+.heroSeal > span { width: 74px; height: 74px; }
+.heroSeal > span > span { color: #e5b786; font-family: var(--font-harryp), serif; font-size: 36px; }
+.heroSeal > span > small { color: #e5b786; font-size: 8px; letter-spacing: .1em; }
+
+/* ── Letter content ─────────────────────────────────────────── */
+.letterLead { margin: 14px 0 6px; color: #785233; text-align: center; font-family: var(--font-tasa-orbiter), sans-serif; font-size: 9px; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; }
+.letterTitle { margin: 6px 0 20px; color: #36271d; text-align: center; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.12; }
+.letterTitle em { color: #712f32; }
+.letterBody { color: #503a29; font-family: var(--font-garamond), serif; font-size: 17px; line-height: 1.6; }
+
+.perkList { display: grid; gap: 12px; margin: 18px 0 6px; padding: 0; list-style: none; }
+.perkList li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; color: #503a29; font-family: var(--font-garamond), serif; font-size: 16px; line-height: 1.45; }
+.perkList li > svg { margin-top: 3px; color: #7b3035; }
+.perkList strong { display: block; color: #4a2e22; font-family: var(--font-tasa-orbiter), sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.perkFeatured { padding: 10px 12px; border: 1px dashed #8e623d66; background: #fff4d43d; }
+
+.stepList { display: grid; gap: 14px; margin: 18px 0 8px; padding: 0; list-style: none; counter-reset: step; }
+.stepList li { position: relative; padding-left: 40px; color: #503a29; font-family: var(--font-garamond), serif; font-size: 16px; line-height: 1.5; counter-increment: step; }
+.stepList li::before { position: absolute; top: -2px; left: 0; display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid #8e623d88; border-radius: 50%; color: #712f32; content: counter(step, upper-roman); font-family: var(--font-garamond), serif; font-size: 13px; font-weight: 600; }
+.stepList strong { color: #4a2e22; }
+
+/* ── Fee ledger ─────────────────────────────────────────────── */
+.feeLedger { margin: 18px 0 4px; padding: 14px 0 4px; border-top: 1px solid #8e623d4a; }
+.feeRow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; color: #4f3829; font-family: var(--font-garamond), serif; font-size: 17px; }
+.feeRow s { margin-right: 8px; color: #8a6f55; font-size: 15px; }
+.feeRow b { color: #36271d; font-size: 20px; font-weight: 600; }
+.feeTotal { margin-top: 4px; padding-top: 10px; border-top: 1px dashed #8e623d66; }
+.feeTotal b { color: #712f32; font-size: 26px; }
+.feeHint { color: #7a5d40; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ── Notices (extends .profileMessage) ──────────────────────── */
+.notice > a,
+.notice > button { display: inline-flex; min-height: 44px; align-items: center; gap: 5px; padding: 6px 10px; border: 1px solid #83543b55; color: #6d2d2a; background: #fff0c444; font-size: 11px; }
+.notice > a:hover,
+.notice > button:hover:not(:disabled) { background: #fff0c48c; }
+.info { color: #664a35; }
+.success { color: #2f5130; }
+.success > svg { color: #3d6b3f; }
+.warning { color: #6e4a12; }
+.warning > svg { color: #9a6a12; }
+.error { color: #7a2a2a; }
+.error > svg { color: #8d2f2f; }
+
+/* ── Passage choice (landing) ───────────────────────────────── */
+.passageGrid { display: grid; gap: 14px; margin: 20px 0 6px; }
+.passageCard { display: grid; grid-template-columns: 46px 1fr 18px; gap: 14px; align-items: center; min-height: 92px; padding: 14px 16px; border: 1px solid #956b414d; border-radius: 2px; color: #39291e; background: #fff7dd59; transition: border-color .2s, background-color .2s, transform .2s; }
+.passageCard:hover { border-color: #7b3035; background: #fff9e0a8; transform: translateY(-1px); }
+.passageCard:focus-visible { outline: 2px solid #7b3035; outline-offset: 3px; }
+.passageIcon { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid #8e623d66; border-radius: 50%; color: #712f32; background: #fff3d24d; }
+.passageCard h3 { color: #36271d; font-size: 22px; line-height: 1.1; }
+.passageCard p { margin-top: 4px; color: #634c36; font-family: var(--font-garamond), serif; font-size: 15px; line-height: 1.4; }
+.passageCard > svg:last-child { color: #7b3035; }
+.passageDisabled { pointer-events: none; opacity: .55; }
+
+/* ── Group mode tabs ────────────────────────────────────────── */
+.modeTabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; border: 1px solid #956b414d; }
+.modeTab { display: inline-flex; min-height: 48px; justify-content: center; align-items: center; gap: 7px; color: #6b4d36; background: transparent; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; transition: background-color .2s, color .2s; }
+.modeTab + .modeTab { border-left: 1px solid #956b414d; }
+.modeTab[aria-selected="true"] { color: #f1d6a4; background: linear-gradient(115deg, #7c333b, #52212b); }
+.modeTab:hover:not([aria-selected="true"]) { background: #fff0c444; }
+.modeTab:focus-visible { outline: 2px solid #7b3035; outline-offset: 2px; }
+
+.fieldError { margin-top: 6px; color: #8d2f2f; font-size: 11px; line-height: 1.4; }
+.roomInput { font-family: var(--font-tasa-orbiter), monospace !important; letter-spacing: .16em; text-transform: none; }
+
+/* ── Review sheet ───────────────────────────────────────────── */
+.detailList { display: grid; gap: 0; margin: 18px 0 6px; }
+.detailList > div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #8e623d55; }
+.detailList dt { color: #76573b; font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.detailList dd { min-width: 0; color: #39291e; font-family: var(--font-garamond), serif; font-size: 17px; overflow-wrap: anywhere; }
+
+.checkRow { display: flex; align-items: start; gap: 10px; margin: 16px 0 18px; color: #57402e; font-size: 12px; line-height: 1.5; cursor: pointer; }
+.checkRow input { flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; accent-color: #7b3035; cursor: pointer; }
+.checkRow a { color: #6d2d2a; text-decoration: underline; text-underline-offset: 3px; }
+
+.secondaryRow { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 14px; }
+.linkButton { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; padding: 6px 4px; color: #742d32; background: transparent; font-size: 11px; text-underline-offset: 4px; }
+.linkButton:hover:not(:disabled) { text-decoration: underline; }
+.linkButton:disabled { cursor: not-allowed; opacity: .55; }
+.dangerButton { color: #8d2f2f; }
+
+.spin { animation: delegate-spin 1s linear infinite; }
+@keyframes delegate-spin { to { transform: rotate(360deg); } }
+
+/* ── Confirmed seal ─────────────────────────────────────────── */
+.confirmed { display: grid; justify-items: center; gap: 8px; margin: 22px 0 8px; text-align: center; }
+.confirmedStamp { margin: 6px auto 4px; padding: 12px 18px; border: 3px double #3d6b3f99; color: #2f5130; font-family: var(--font-garamond), serif; font-size: 18px; font-weight: 600; letter-spacing: .11em; transform: rotate(-2deg); }
+.confirmed p { color: #57402e; font-family: var(--font-garamond), serif; font-size: 16px; line-height: 1.5; }
+
+/* ── Room ledger ────────────────────────────────────────────── */
+.roomCode { display: grid; gap: 8px; margin: 18px 0 6px; padding: 14px; border: 1px dashed #8e623d77; background: #fff4d43d; text-align: center; }
+.roomCode small { color: #76573b; font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.roomCode code { color: #4a2e22; font-family: var(--font-tasa-orbiter), monospace; font-size: clamp(17px, 2.2vw, 22px); letter-spacing: .14em; overflow-wrap: anywhere; }
+.roomCodeActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+
+.memberHeading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; color: #76573b; font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.memberList { display: grid; gap: 8px; margin: 10px 0 4px; padding: 0; list-style: none; }
+.member { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid #956b4140; background: #fff7dd4a; }
+.memberAvatar { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; color: #f1d6a4; background: linear-gradient(135deg, #7c333b, #52212b); font-family: var(--font-garamond), serif; font-size: 16px; font-weight: 600; }
+.member b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: #39291e; font-family: var(--font-garamond), serif; font-size: 16px; font-weight: 600; }
+.member b small { padding: 1px 6px; border: 1px solid #7b303555; color: #6d2d2a; font-family: var(--font-tasa-orbiter), sans-serif; font-size: 8px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.member > div > span { display: block; min-width: 0; color: #6b513a; font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+.emptyMembers { padding: 12px; border: 1px dashed #956b4155; color: #6b513a; text-align: center; font-family: var(--font-garamond), serif; font-size: 15px; font-style: italic; }
+
+/* ── Academies band under the desk (landing) ────────────────── */
+.academies { padding-top: 64px; }
+.academies :global(.section-intro h2) { color: #e5cfac; }
+.academies :global(.section-intro h2 em) { color: #d8b778; }
+.academies :global(.academy-card) { border-color: #a7794b45; background: #2c161c; }
+
+@media (max-width: 640px) {
+  .letterTitle { font-size: 29px; }
+  .letterBody,
+  .perkList li,
+  .stepList li { font-size: 16px; }
+  .passageCard { grid-template-columns: 40px 1fr 16px; gap: 11px; padding: 12px; }
+  .passageIcon { width: 40px; height: 40px; }
+  .passageCard h3 { font-size: 20px; }
+  .detailList > div { grid-template-columns: 1fr; gap: 3px; }
+  .feeRow { font-size: 16px; }
+  .feeTotal b { font-size: 23px; }
+  .modeTab { font-size: 9px; letter-spacing: .08em; }
+  .academies { padding-top: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passageCard,
+  .modeTab { transition: none; }
+  .passageCard:hover { transform: none; }
+  .spin { animation: none; }
+}
+
+@media (forced-colors: active) {
+  .passageCard,
+  .modeTabs,
+  .modeTab,
+  .member,
+  .roomCode { border: 1px solid ButtonText; }
+}

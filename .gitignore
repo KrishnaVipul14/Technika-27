@@ -10,6 +10,8 @@ test-results/
 *.log
 .env*
 !.env.example
+# Dev-only delegate portal switches (no secrets): see .env.development
+!.env.development
 .DS_Store
 Thumbs.db
 .vercel/

@@ -89,6 +89,18 @@ export const pageSeo = {
       "Bring your college contingent to Technika '27 at BIT Patna. Find delegate updates about inter-college participation, passes, accommodation, and campus access.",
     label: "Delegate",
   },
+  "/delegate-registration": {
+    title: "Delegate Registration — Technika '27",
+    description:
+      "Register as an individual delegate for Technika '27 at BIT Patna and get your festival pass.",
+    label: "Delegate Registration",
+  },
+  "/delegate-group-registration": {
+    title: "Group Delegate Registration — Technika '27",
+    description:
+      "Bring your college contingent to Technika '27 at BIT Patna: create a room, invite your team, and pay for every pass at once.",
+    label: "Group Registration",
+  },
   "/alumni": {
     title: "Technika '27 Alumni & Memories | BIT Patna",
     description:
