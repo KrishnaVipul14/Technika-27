@@ -160,9 +160,9 @@ export default function ContactPage() {
         <p className={`mt-2 max-w-xl text-sm sm:text-base ${SOFT}`}>
           Not sure who to ask? Reach the lead who can solve it fastest.
         </p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
           {CONTACT_LEADS.map(({ name, role, solves, phone, href, Icon }, i) => (
-            <Rise key={name} delay={i * 0.06}>
+            <Rise key={name} delay={i * 0.06} className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)]">
               <article className="flex h-full flex-col rounded-xl border border-[color:var(--gold-soft)] bg-white/[0.03] p-5 sm:p-6">
                 <Icon size={22} strokeWidth={1.3} className="text-[color:var(--gold)]" />
                 <p className="mt-4 text-xs text-[color:var(--gold)]">{role}</p>
