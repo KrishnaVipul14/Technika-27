@@ -6,7 +6,7 @@ export type AlumniDraft = {
   yearOfPassing: string;
   phone: string;
   email: string;
-  size: string;
+  size?: string;
 };
 
 /** Reusable type for event registration data (uses same structure as alumni) */
