@@ -188,64 +188,63 @@ export default function ContactPage() {
         </p>
       </section>
 
-      {/* Form on parchment */}
-      <section className="mx-auto max-w-2xl px-4 sm:px-6">
-        <Sheet className="p-6 text-[#eadbc0] sm:p-10">
-          <ContactForm />
-        </Sheet>
-      </section>
+      {/* Form & Owl letter side by side on laptop */}
+      <section className="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-6xl">
+        <div className="grid items-start gap-16 sm:gap-24 lg:grid-cols-2 lg:gap-10">
+          <Sheet className="p-6 text-[#eadbc0] sm:p-10">
+            <ContactForm />
+          </Sheet>
 
-      {/* Owl letter */}
-      <section className="mx-auto mt-16 max-w-2xl px-4 sm:mt-24 sm:px-6">
-        <Sheet className="p-6 text-[#eadbc0] sm:p-10 md:-rotate-[0.6deg]">
-          <Bird
-            aria-hidden
-            size={72}
-            strokeWidth={0.8}
-            className="absolute right-5 top-5 text-[#f0dfc2] opacity-25 sm:right-8 sm:top-8"
-          />
-          <Ink
-            as="h2"
-            className={`${HAND} text-4xl text-[#faf2e1] sm:text-5xl`}
-          >
-            Dear future wizard,
-          </Ink>
-          <Ink
-            as="p"
-            delay={0.4}
-            className={`${HAND} mt-4 text-2xl leading-snug text-[#eadbc0] sm:text-[1.7rem]`}
-          >
-            Our owlery is now open! Use the form above to send us your enquiry,
-            and we’ll get back to you as soon as possible.
-          </Ink>
-          <Ink
-            as="p"
-            delay={1}
-            className={`${HAND} mt-3 text-2xl leading-snug text-[#eadbc0] sm:text-[1.7rem]`}
-          >
-            Whether you’re looking for a place in the tournament, planning your
-            college’s grand arrival, or dreaming of a partnership — we can’t
-            wait to hear from you.
-          </Ink>
-          <div className="mt-8 flex items-end justify-between gap-4">
+          <Sheet className="p-6 text-[#eadbc0] sm:p-10 md:-rotate-[0.6deg]">
+            <Bird
+              aria-hidden
+              size={72}
+              strokeWidth={0.8}
+              className="absolute right-5 top-5 text-[#f0dfc2] opacity-25 sm:right-8 sm:top-8"
+            />
+            <Ink
+              as="h2"
+              className={`${HAND} text-4xl text-[#faf2e1] sm:text-5xl`}
+            >
+              Dear future wizard,
+            </Ink>
             <Ink
               as="p"
-              delay={1.9}
-              className={`${HAND} text-2xl leading-tight text-[#faf2e1]`}
+              delay={0.4}
+              className={`${HAND} mt-4 text-2xl leading-snug text-[#eadbc0] sm:text-[1.7rem]`}
             >
-              Until the gates open, The Order of Technika
+              Our owlery is now open! Use the form to send us your enquiry,
+              and we’ll get back to you as soon as possible.
             </Ink>
-            <div
-              aria-hidden
-              className={`${HAND} grid h-16 w-16 shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#8e2422,#3a0709_80%)] text-xl text-[#f4dcc0] shadow-[0_3px_8px_rgba(0,0,0,.5),inset_0_-3px_6px_rgba(0,0,0,.35)]`}
+            <Ink
+              as="p"
+              delay={1}
+              className={`${HAND} mt-3 text-2xl leading-snug text-[#eadbc0] sm:text-[1.7rem]`}
             >
-              T’27
+              Whether you’re looking for a place in the tournament, planning your
+              college’s grand arrival, or dreaming of a partnership — we can’t
+              wait to hear from you.
+            </Ink>
+            <div className="mt-8 flex items-end justify-between gap-4">
+              <Ink
+                as="p"
+                delay={1.9}
+                className={`${HAND} text-2xl leading-tight text-[#faf2e1]`}
+              >
+                Until the gates open, The Order of Technika
+              </Ink>
+              <div
+                aria-hidden
+                className={`${HAND} grid h-16 w-16 shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#8e2422,#3a0709_80%)] text-xl text-[#f4dcc0] shadow-[0_3px_8px_rgba(0,0,0,.5),inset_0_-3px_6px_rgba(0,0,0,.35)]`}
+              >
+                T’27
+              </div>
             </div>
-          </div>
-          <div className="mt-6 [&_a]:!text-[#f2ddb8] hover:[&_a]:!text-white">
-            <BackLink />
-          </div>
-        </Sheet>
+            <div className="mt-6 [&_a]:!text-[#f2ddb8] hover:[&_a]:!text-white">
+              <BackLink />
+            </div>
+          </Sheet>
+        </div>
       </section>
 
       {/* Desks */}

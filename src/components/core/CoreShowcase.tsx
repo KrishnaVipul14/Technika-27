@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { MotionConfig, motion } from "motion/react";
 import { ArrowLeft, ArrowUpRight, Crown, Sparkles, Users } from "lucide-react";
-import { coreSections } from "@/lib/core-team";
+import { coreSections, type CoreMember, type CoreSection } from "@/lib/core-team";
 import CoreCard from "./CoreCard";
 import CoreBackground from "./CoreBackground";
 import { LetterReveal } from "./LetterReveal";
@@ -28,6 +28,42 @@ const totalMembers = coreSections.reduce(
   (sum, section) => sum + section.members.length,
   0,
 );
+
+type TeamRow = {
+  members: { member: CoreMember; index: number }[];
+  cols: 3 | 4;
+};
+
+/** Laptop-view row grouping per team; `< lg` stays a continuous 2-col flex flow. */
+function getTeamRows(section: CoreSection): TeamRow[] {
+  const indexed = section.members.map((member, index) => ({ member, index }));
+
+  if (section.id === "drafting" && indexed.length === 7) {
+    return [
+      { members: indexed.slice(0, 3), cols: 3 },
+      { members: indexed.slice(3), cols: 4 },
+    ];
+  }
+
+  if (indexed.length === 4) {
+    return [{ members: indexed, cols: 4 }];
+  }
+
+  const heads = indexed.filter((item) => item.member.subtitle === "HEAD");
+  const coHeads = indexed.filter((item) => item.member.subtitle === "CO-HEAD");
+  if (
+    heads.length === 2 &&
+    heads.length + coHeads.length === indexed.length &&
+    (coHeads.length === 3 || coHeads.length === 4)
+  ) {
+    return [
+      { members: heads, cols: 3 },
+      { members: coHeads, cols: coHeads.length === 4 ? 4 : 3 },
+    ];
+  }
+
+  return [{ members: indexed, cols: 3 }];
+}
 
 export function CoreShowcase() {
   const [selectedSectionId, setSelectedSectionId] = useState<string>("all");
@@ -208,15 +244,43 @@ export function CoreShowcase() {
                   </div>
 
                   {/* Centered Responsive Flex Rows: odd remaining cards sit equally divided in the middle */}
-                  <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-7">
-                    {section.members.map((member, memberIdx) => (
-                      <CoreCard
-                        key={`${section.id}-${member.title || memberIdx}`}
-                        member={member}
-                        index={memberIdx}
-                      />
-                    ))}
-                  </div>
+                  {(() => {
+                    const rows = getTeamRows(section);
+                    if (rows.length === 1) {
+                      const [{ members, cols }] = rows;
+                      return (
+                        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-7">
+                          {members.map(({ member, index }) => (
+                            <CoreCard
+                              key={`${section.id}-${member.title || index}`}
+                              member={member}
+                              index={index}
+                              columns={cols}
+                            />
+                          ))}
+                        </div>
+                      );
+                    }
+                    return (
+                      <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:flex-col lg:gap-7">
+                        {rows.map((row, rowIdx) => (
+                          <div
+                            key={`${section.id}-row-${rowIdx}`}
+                            className="contents lg:flex lg:flex-wrap lg:justify-center lg:gap-7"
+                          >
+                            {row.members.map(({ member, index }) => (
+                              <CoreCard
+                                key={`${section.id}-${member.title || index}`}
+                                member={member}
+                                index={index}
+                                columns={row.cols}
+                              />
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })()}
                 </section>
               );
             })}

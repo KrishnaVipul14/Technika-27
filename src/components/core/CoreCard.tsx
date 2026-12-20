@@ -8,11 +8,12 @@ import type { CoreMember } from "@/lib/core-team";
 interface CoreCardProps {
   member: CoreMember;
   index?: number;
+  columns?: 3 | 4;
 }
 
 const CARD_EASE = [0.16, 1, 0.3, 1] as const;
 
-export default function CoreCard({ member, index = 0 }: CoreCardProps) {
+export default function CoreCard({ member, index = 0, columns = 3 }: CoreCardProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
   const displayName = member.title.trim() || "General Secretary";
@@ -33,7 +34,9 @@ export default function CoreCard({ member, index = 0 }: CoreCardProps) {
         ease: CARD_EASE,
       }}
       whileHover={{ y: -4 }}
-      className="group relative flex w-[calc(50%-0.5rem)] max-w-[330px] flex-col overflow-hidden rounded-2xl border border-brand-border bg-[#0b0c12]/90 p-2.5 shadow-[0_14px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-[border-color,box-shadow] duration-300 hover:border-brand hover:shadow-glow-brand sm:w-[calc(50%-0.75rem)] sm:rounded-3xl sm:p-3.5 lg:w-[calc(33.333%-1.2rem)]"
+      className={`group relative flex w-[calc(50%-0.5rem)] max-w-[330px] flex-col overflow-hidden rounded-2xl border border-brand-border bg-[#0b0c12]/90 p-2.5 shadow-[0_14px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-[border-color,box-shadow] duration-300 hover:border-brand hover:shadow-glow-brand sm:w-[calc(50%-0.75rem)] sm:rounded-3xl sm:p-3.5 ${
+        columns === 4 ? "lg:w-[calc(25%-1.35rem)]" : "lg:w-[calc(33.333%-1.2rem)]"
+      }`}
     >
       {/* Top subtle theme hairline */}
       <div
