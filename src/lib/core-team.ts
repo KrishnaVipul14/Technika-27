@@ -134,10 +134,10 @@ export const designDecorTeam: CoreMember[] = [
     image: "https://i.ibb.co/tMTZNyWY/Priyanshu-Vats.jpg",
     title: "Priyanshu Vats",
     subtitle: "CO-HEAD",
-    handle: "@areyyrpriyanshu",
+    handle: "LinkedIn",
     borderColor: "#9B59B6",
     gradient: "linear-gradient(145deg, #9B59B6, #3498DB)",
-    url: "https://www.instagram.com/areyyrpriyanshu?dmpr=OWp0cGE2MzA4Y21q&utm_source=qr",
+    url: "https://www.linkedin.com/in/priyanshu-vats-a39856386",
   },
   {
     image: "https://i.ibb.co/MDDmWQ1g/Samiksha-Kumari.png",

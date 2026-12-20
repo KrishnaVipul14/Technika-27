@@ -5,6 +5,7 @@ import { createContext, useContext, useEffect, useState, type FormEvent, type Re
 import { Flame } from "lucide-react";
 import { useAuth } from "@/components/auth-provider";
 import { isEmailConfirmed } from "@/lib/auth/session-state";
+import { getSupabase } from "@/lib/supabase/client";
 import { getRegistrationStatus, registerForEvent, type RegistrationStatus } from "@/lib/event-registration";
 import type { EventData } from "@/lib/events-data";
 import { INPUT_LIMITS, isValidName, isValidPhone, normalizePhone } from "@/lib/input-safety";
@@ -14,30 +15,56 @@ type Details = { name: string; phone: string };
 
 const RegistrationContext = createContext<{
   data: RegistrationStatus | null;
-  defaultName: string;
+  /** Name + phone saved at signup, used so paid events don't ask again. */
+  contact: Details;
   register: (slug: string, details?: Details) => Promise<void>;
-}>({ data: null, defaultName: "", register: async () => {} });
+}>({ data: null, contact: { name: "", phone: "" }, register: async () => {} });
 
 export function EventRegistrationProvider({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   const userId = user && isEmailConfirmed(user) ? user.id : null;
   const meta = user?.user_metadata;
-  const defaultName = String(meta?.full_name || meta?.name || "");
+  const defaultContact = {
+    name: String(meta?.full_name || meta?.display_name || meta?.name || ""),
+    phone: String(meta?.phone || ""),
+  };
 
   return (
-    <RegistrationSession key={userId ?? "visitor"} userId={userId} checkingAccount={loading} defaultName={defaultName}>
+    <RegistrationSession key={userId ?? "visitor"} userId={userId} checkingAccount={loading} defaultContact={defaultContact}>
       {children}
     </RegistrationSession>
   );
 }
 
-function RegistrationSession({ userId, checkingAccount, defaultName, children }: {
+function RegistrationSession({ userId, checkingAccount, defaultContact, children }: {
   userId: string | null;
   checkingAccount: boolean;
-  defaultName: string;
+  defaultContact: Details;
   children: ReactNode;
 }) {
   const [data, setData] = useState<RegistrationStatus | null>(null);
+  const [profile, setProfile] = useState<Partial<Details>>({});
+  const contact = {
+    name: profile.name?.trim() || defaultContact.name,
+    phone: profile.phone?.trim() || defaultContact.phone,
+  };
+
+  // The profiles row (filled at signup) is the source of truth for name + phone.
+  useEffect(() => {
+    if (!userId) return;
+    let active = true;
+    void getSupabase()
+      ?.from("profiles")
+      .select("full_name, phone")
+      .eq("id", userId)
+      .maybeSingle()
+      .then(({ data: row }) => {
+        if (active && row) setProfile({ name: row.full_name ?? "", phone: row.phone ?? "" });
+      });
+    return () => {
+      active = false;
+    };
+  }, [userId]);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
@@ -65,7 +92,7 @@ function RegistrationSession({ userId, checkingAccount, defaultName, children }:
   }
 
   return (
-    <RegistrationContext.Provider value={{ data, defaultName, register }}>
+    <RegistrationContext.Provider value={{ data, contact, register }}>
       <div className={styles.registrationNotice}>
         {checkingAccount ? <p role="status">Checking your account…</p> : !userId ? (
           <p>
@@ -97,7 +124,7 @@ function RegistrationSession({ userId, checkingAccount, defaultName, children }:
 const inr = (rupees: number) => `₹${rupees.toLocaleString("en-IN")}`;
 
 export function EventRegistration({ event }: { event: EventData }) {
-  const { data, defaultName, register } = useContext(RegistrationContext);
+  const { data, contact, register } = useContext(RegistrationContext);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [form, setForm] = useState<Details | null>(null);
@@ -115,6 +142,8 @@ export function EventRegistration({ event }: { event: EventData }) {
       await register(event.slug, details);
     } catch (error) {
       setError(error instanceof Error ? error.message : "Could not register. Please try again.");
+      // Saved details were rejected: let the user fix them.
+      if (details) setForm((open) => open ?? details);
     } finally {
       setPending(false);
     }
@@ -129,9 +158,14 @@ export function EventRegistration({ event }: { event: EventData }) {
     void submit(details);
   }
 
-  // Free: one click. Pending payment: resume it. Paid: ask name + phone first.
-  const onRegister = () =>
-    fee === 0 || awaitingPayment ? void submit() : setForm({ name: defaultName, phone: "" });
+  // Free: one click. Pending payment: resume it. Paid: use the signup name +
+  // phone; only ask when they are missing or invalid.
+  function onRegister() {
+    if (fee === 0 || awaitingPayment) return void submit();
+    const saved = { name: contact.name.trim(), phone: normalizePhone(contact.phone) };
+    if (isValidName(saved.name) && isValidPhone(saved.phone)) return void submit(saved);
+    setForm({ name: contact.name, phone: contact.phone });
+  }
   const label = pending
     ? "Please wait…"
     : awaitingPayment

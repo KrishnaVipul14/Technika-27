@@ -129,7 +129,7 @@ export const developers: Developer[] = [
   {
     slug: "kk-jha",
     name: "Krishankant Jha",
-    photo: "/images/devs/kk.webp",
+    photo: "/images/devs/kk-jha-2.webp",
     contribution: ["Backend", "Database", "Frontend"],
     branch: "CSE",
     year: "2nd Year",

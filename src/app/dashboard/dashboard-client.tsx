@@ -40,6 +40,7 @@ import {
   Sparkles,
   Sun,
   User,
+  Users,
   WandSparkles,
 } from "lucide-react";
 import { useRegisteredEvents } from "@/components/events/use-registered-events";
@@ -135,6 +136,12 @@ const chambers = [
     label: "Festival Events",
     detail: "Hackathons, robotics, esports & cultural nights.",
     Icon: CalendarDays,
+  },
+  {
+    href: "/delegate",
+    label: "Delegate Enclave",
+    detail: "Delegate passes, solo or group — solo events free.",
+    Icon: Users,
   },
   {
     href: "/marauders-map",
@@ -839,7 +846,7 @@ export default function DashboardClient({
           initial={init}
           whileInView="visible"
           viewport={VIEW}
-          className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5"
+          className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3"
         >
           {chambers.map(({ href, label, detail, Icon }) => (
             <motion.div key={href} variants={fadeUp}>
