@@ -769,7 +769,7 @@ export default function DashboardClient({
                               : "border-amber-400/30 bg-amber-500/10 text-amber-300"
                           }`}
                         >
-                          {status}
+                          {status.replace("_", " ")}
                         </span>
                         <ChevronRight
                           size={16}

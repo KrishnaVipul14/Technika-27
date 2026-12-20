@@ -1,45 +1,43 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Flame } from "lucide-react";
 import { useAuth } from "@/components/auth-provider";
 import { isEmailConfirmed } from "@/lib/auth/session-state";
-import { isBitMesraEmail } from "@/lib/bit-email";
-import { getRegistrationStatus, registerForEvent } from "@/lib/event-registration";
+import { getRegistrationStatus, registerForEvent, type RegistrationStatus } from "@/lib/event-registration";
 import type { EventData } from "@/lib/events-data";
+import { INPUT_LIMITS, isValidName, isValidPhone, normalizePhone } from "@/lib/input-safety";
 import styles from "./events-experience.module.css";
 
-type RegistrationState = Awaited<ReturnType<typeof getRegistrationStatus>>;
+type Details = { name: string; phone: string };
 
 const RegistrationContext = createContext<{
-  data: RegistrationState | null;
-  register: (slug: string) => Promise<void>;
-}>({ data: null, register: async () => {} });
+  data: RegistrationStatus | null;
+  defaultName: string;
+  register: (slug: string, details?: Details) => Promise<void>;
+}>({ data: null, defaultName: "", register: async () => {} });
 
 export function EventRegistrationProvider({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   const userId = user && isEmailConfirmed(user) ? user.id : null;
+  const meta = user?.user_metadata;
+  const defaultName = String(meta?.full_name || meta?.name || "");
 
   return (
-    <RegistrationSession
-      key={userId ?? "visitor"}
-      userId={userId}
-      checkingAccount={loading}
-      bitStudent={Boolean(userId && isBitMesraEmail(user?.email))}
-    >
+    <RegistrationSession key={userId ?? "visitor"} userId={userId} checkingAccount={loading} defaultName={defaultName}>
       {children}
     </RegistrationSession>
   );
 }
 
-function RegistrationSession({ userId, checkingAccount, bitStudent, children }: {
+function RegistrationSession({ userId, checkingAccount, defaultName, children }: {
   userId: string | null;
   checkingAccount: boolean;
-  bitStudent: boolean;
+  defaultName: string;
   children: ReactNode;
 }) {
-  const [data, setData] = useState<RegistrationState | null>(null);
+  const [data, setData] = useState<RegistrationStatus | null>(null);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
@@ -56,17 +54,24 @@ function RegistrationSession({ userId, checkingAccount, bitStudent, children }: 
     return () => controller.abort();
   }, [userId, attempt]);
 
-  async function register(slug: string) {
-    if (!userId || !data?.eligible) return;
-    const { status } = await registerForEvent(userId, slug);
-    setData((current) => current && { ...current, events: { ...current.events, [slug]: status } });
+  async function register(slug: string, details?: Details) {
+    if (!userId) return;
+    const result = await registerForEvent(userId, slug, details);
+    if (result.status === "pending_payment") {
+      window.location.assign(result.paymentUrl);
+      return;
+    }
+    setData((current) => current && { ...current, events: { ...current.events, [slug]: result.status } });
   }
 
   return (
-    <RegistrationContext.Provider value={{ data, register }}>
+    <RegistrationContext.Provider value={{ data, defaultName, register }}>
       <div className={styles.registrationNotice}>
         {checkingAccount ? <p role="status">Checking your account…</p> : !userId ? (
-          <p><Link href="/login?next=/events">Sign in</Link> to register free with a verified BIT Patna student account or a confirmed alumni or delegate pass.</p>
+          <p>
+            <Link href="/login?next=/events">Sign in</Link> to register. BIT Patna students register free; alumni and
+            delegate pass holders get solo events free.
+          </p>
         ) : error ? (
           <p role="status">
             Could not load event registration.{" "}
@@ -74,10 +79,14 @@ function RegistrationSession({ userId, checkingAccount, bitStudent, children }: 
               Try again
             </button>
           </p>
-        ) : !data ? <p role="status">Checking event registration…</p> : data.eligible ? (
-          <p>{bitStudent ? "Free registration is open for your BIT Patna student account." : "Free event registration is open for your account."}</p>
+        ) : !data ? <p role="status">Checking event registration…</p> : data.access === "all" ? (
+          <p>Every event is free for your BIT Patna student account.</p>
+        ) : data.access === "solo" ? (
+          <p>Your pass makes solo events free. Other events show their fee.</p>
         ) : (
-          <p>Free registration requires a verified BIT Patna student account or a confirmed alumni or delegate pass.</p>
+          <p>
+            Each event shows its fee. A <Link href="/delegate">delegate pass</Link> makes solo events free.
+          </p>
         )}
       </div>
       {children}
@@ -85,16 +94,25 @@ function RegistrationSession({ userId, checkingAccount, bitStudent, children }: 
   );
 }
 
+const inr = (rupees: number) => `₹${rupees.toLocaleString("en-IN")}`;
+
 export function EventRegistration({ event }: { event: EventData }) {
-  const { data, register } = useContext(RegistrationContext);
+  const { data, defaultName, register } = useContext(RegistrationContext);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const [form, setForm] = useState<Details | null>(null);
 
-  async function submit() {
+  const status = data?.events[event.slug];
+  // Older backends send only `eligible` (free for everyone eligible).
+  const fee = data?.fees ? data.fees[event.slug] : data?.eligible ? 0 : undefined;
+  const confirmed = status === "confirmed";
+  const awaitingPayment = status === "pending_payment";
+
+  async function submit(details?: Details) {
     setPending(true);
     setError("");
     try {
-      await register(event.slug);
+      await register(event.slug, details);
     } catch (error) {
       setError(error instanceof Error ? error.message : "Could not register. Please try again.");
     } finally {
@@ -102,15 +120,64 @@ export function EventRegistration({ event }: { event: EventData }) {
     }
   }
 
-  const confirmed = data?.events[event.slug] === "confirmed";
+  function submitForm(e: FormEvent) {
+    e.preventDefault();
+    if (!form) return;
+    const details = { name: form.name.trim(), phone: normalizePhone(form.phone) };
+    if (!isValidName(details.name)) return setError("Please enter your full name.");
+    if (!isValidPhone(details.phone)) return setError("Please enter a valid phone number.");
+    void submit(details);
+  }
+
+  // Free: one click. Pending payment: resume it. Paid: ask name + phone first.
+  const onRegister = () =>
+    fee === 0 || awaitingPayment ? void submit() : setForm({ name: defaultName, phone: "" });
+  const label = pending
+    ? "Please wait…"
+    : awaitingPayment
+      ? "Complete payment"
+      : fee === 0
+        ? "Register free"
+        : `Register · ${inr(fee ?? 0)}`;
 
   return (
     <div className={styles.registrationActions}>
-      {confirmed ? <span role="status">Registered</span> : data?.eligible && (
-        <button type="button" className={styles.registerLink} disabled={pending} onClick={submit} aria-label={pending ? "Registering…" : `Register free for ${event.name}`}>
-          {pending ? "Registering…" : "Register free"}
+      {confirmed ? <span role="status">Registered</span> : fee !== undefined && !form && (
+        <button type="button" className={styles.registerLink} disabled={pending} onClick={onRegister} aria-label={`${label}: ${event.name}`}>
+          {label}
           <span className={styles.seal} aria-hidden="true"><Flame size={19} /></span>
         </button>
+      )}
+      {form && !confirmed && (
+        <form className={styles.payForm} onSubmit={submitForm}>
+          <input
+            aria-label="Your name"
+            placeholder="Your name"
+            autoComplete="name"
+            maxLength={INPUT_LIMITS.name}
+            value={form.name}
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
+            required
+          />
+          <input
+            aria-label="Phone number"
+            placeholder="Phone number"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            maxLength={INPUT_LIMITS.phone}
+            value={form.phone}
+            onChange={(e) => setForm({ ...form, phone: e.target.value })}
+            required
+          />
+          <button type="submit" className={styles.registerLink} disabled={pending}>
+            {pending ? "Please wait…" : `Pay ${inr(fee ?? 0)}`}
+            <span className={styles.seal} aria-hidden="true"><Flame size={19} /></span>
+          </button>
+          <button type="button" onClick={() => { setForm(null); setError(""); }} disabled={pending}>
+            Cancel
+          </button>
+        </form>
       )}
       {event.externalRegistrationUrl && (
         <a href={event.externalRegistrationUrl} target="_blank" rel="noopener noreferrer" className={styles.registerLink}>
