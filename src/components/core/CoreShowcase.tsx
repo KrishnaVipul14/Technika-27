@@ -34,7 +34,7 @@ type TeamRow = {
   cols: 3 | 4;
 };
 
-/** Laptop-view row grouping per team; `< lg` stays a continuous 2-col flex flow. */
+/** Row grouping per team; each row stacks in normal block flow to avoid overlap. */
 function getTeamRows(section: CoreSection): TeamRow[] {
   const indexed = section.members.map((member, index) => ({ member, index }));
 
@@ -243,30 +243,17 @@ export function CoreShowcase() {
                     <div className="mt-3.5 h-px w-34 bg-gradient-to-r from-transparent via-brand to-transparent opacity-70" />
                   </div>
 
-                  {/* Centered Responsive Flex Rows: odd remaining cards sit equally divided in the middle */}
+                  {/* Centered Responsive Flex Rows: stacked in normal block flow */}
                   {(() => {
                     const rows = getTeamRows(section);
-                    if (rows.length === 1) {
-                      const [{ members, cols }] = rows;
-                      return (
-                        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-7">
-                          {members.map(({ member, index }) => (
-                            <CoreCard
-                              key={`${section.id}-${member.title || index}`}
-                              member={member}
-                              index={index}
-                              columns={cols}
-                            />
-                          ))}
-                        </div>
-                      );
-                    }
                     return (
-                      <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:flex-col lg:gap-7">
+                      <div className="w-full">
                         {rows.map((row, rowIdx) => (
                           <div
                             key={`${section.id}-row-${rowIdx}`}
-                            className="contents lg:flex lg:flex-wrap lg:justify-center lg:gap-7"
+                            className={`flex w-full flex-wrap justify-center gap-4 sm:gap-6 lg:gap-7 ${
+                              rowIdx > 0 ? "mt-4 sm:mt-6 lg:mt-7" : ""
+                            }`}
                           >
                             {row.members.map(({ member, index }) => (
                               <CoreCard
