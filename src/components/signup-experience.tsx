@@ -40,8 +40,6 @@ import {
   checkNewPassword,
   cleanEmail,
   cleanText,
-  honeypotProps,
-  isHoneypotFilled,
   isValidEmail,
   isValidName,
   isValidPhone,
@@ -643,8 +641,7 @@ export function SignupExperience({
     setMessage("");
 
     const form = new FormData(event.currentTarget);
-    // Bots fill the hidden honeypot field; humans never see it.
-    if (isHoneypotFilled(form)) return;
+    // No honeypot here: browser autofill can fill it and silently block sign-in.
     const email = cleanEmail(form.get("email"));
     const name = cleanText(form.get("name"), { max: INPUT_LIMITS.name });
     const college = cleanText(form.get("college"), { max: INPUT_LIMITS.college });
@@ -1281,7 +1278,6 @@ export function SignupExperience({
               onSubmit={handleSubmit}
               className="relative flex flex-col gap-3.5"
             >
-              <input {...honeypotProps} defaultValue="" />
               {isSignup && (
                 <>
                   <Field
