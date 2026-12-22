@@ -32,7 +32,7 @@ export interface EventData {
 }
 
 export const events: EventData[] = [
-  // ───────────────────────── TASK I · TECHNICAL (16) ─────────────────────────
+  // ───────────────────────── TASK I · TECHNICAL (14) ─────────────────────────
   {
     id: 1,
     slug: "hackathon",
@@ -126,28 +126,6 @@ export const events: EventData[] = [
   },
   {
     id: 5,
-    slug: "robo-soccer",
-    name: "Robo Soccer",
-    description:
-      "Fast-paced robotic football where teams pilot agile custom bots across a turf arena to outscore the opposing squad.",
-    category: "Technical",
-    taskLabel: "Task I · Technical",
-    entryMode: "Team",
-    teamSizeHint: "Team of 2–4 Builders",
-    date: "TBD",
-    time: "TBD",
-    venue: "Frontgate / Dome Area",
-    expectedParticipants: "10 Teams",
-    highlights: [
-      "Mini soccer arena with goalposts and live match scoreboard",
-      "Dedicated charging stations in the robot pit zone",
-      "Timed halves testing maneuverability, ball control, and teamwork",
-    ],
-    status: "Planning",
-    requirements: "Match-compliant robot, controller/battery setup",
-  },
-  {
-    id: 6,
     slug: "robo-race-dirt-race",
     name: "Robo Race (Dirt Race)",
     description:
@@ -169,7 +147,7 @@ export const events: EventData[] = [
     requirements: "All-terrain bot, spares/batteries, team verification",
   },
   {
-    id: 7,
+    id: 6,
     slug: "tall-tower",
     name: "Tall Tower",
     description:
@@ -191,7 +169,7 @@ export const events: EventData[] = [
     requirements: "On-site build using only official provided materials",
   },
   {
-    id: 8,
+    id: 7,
     slug: "bridge-the-gap",
     name: "Bridge the Gap",
     description:
@@ -213,7 +191,7 @@ export const events: EventData[] = [
     requirements: "Standardized kit build & span test verification",
   },
   {
-    id: 9,
+    id: 8,
     slug: "startup-sphere",
     name: "Startup Sphere",
     description:
@@ -235,7 +213,7 @@ export const events: EventData[] = [
     requirements: "Pitch deck (PPT/PDF), team roster, college ID",
   },
   {
-    id: 10,
+    id: 9,
     slug: "multisim-maverick",
     name: "Multisim Maverick",
     description:
@@ -257,7 +235,7 @@ export const events: EventData[] = [
     requirements: "Lab workstation compliance & participant ID",
   },
   {
-    id: 11,
+    id: 10,
     slug: "cad-modelling",
     name: "CAD Modelling",
     description:
@@ -279,7 +257,7 @@ export const events: EventData[] = [
     requirements: "Digital model file submission before countdown ends",
   },
   {
-    id: 12,
+    id: 11,
     slug: "brain-brawl",
     name: "Brain Brawl",
     description:
@@ -301,7 +279,7 @@ export const events: EventData[] = [
     requirements: "Participant ID card check at Language Lab desk",
   },
   {
-    id: 13,
+    id: 12,
     slug: "utility-bot",
     name: "Utility Bot (Utility Machine)",
     description:
@@ -323,7 +301,7 @@ export const events: EventData[] = [
     requirements: "Working utility bot prototype & safety check",
   },
   {
-    id: 14,
+    id: 13,
     slug: "prompt-race",
     name: "Prompt Race",
     description:
@@ -345,29 +323,7 @@ export const events: EventData[] = [
     requirements: "Team smartphone/laptop readiness, college ID",
   },
   {
-    id: 15,
-    slug: "campus-quest",
-    name: "Campus Quest",
-    description:
-      "A high-energy QR-driven campus treasure hunt linking riddles, hidden locations, and rapid-fire tasks across BIT Patna.",
-    category: "Technical",
-    taskLabel: "Task I · Technical",
-    entryMode: "Team",
-    teamSizeHint: "Team of 2–4 Explorers",
-    date: "TBD",
-    time: "TBD",
-    venue: "BIT Campus",
-    expectedParticipants: "100 Participants",
-    highlights: [
-      "Multi-stage QR trail mapped across iconic campus spots",
-      "Live digital checkpoint verification and leaderboard",
-      "Requires stamina, observation, and fast problem solving",
-    ],
-    status: "Planning",
-    requirements: "Charged smartphone with mobile data & QR scanner",
-  },
-  {
-    id: 16,
+    id: 14,
     slug: "speed-typing",
     name: "Speed Typing",
     description:
@@ -389,13 +345,13 @@ export const events: EventData[] = [
     requirements: "Standard lab desktop session at CC-2",
   },
 
-  // ───────────────────────── TASK II · CULTURAL (14) ─────────────────────────
+  // ───────────────────────── TASK II · CULTURAL (12) ─────────────────────────
   {
-    id: 17,
+    id: 15,
     slug: "solo-saga",
     name: "Solo Saga",
     description:
-      "Command the auditorium stage in a fierce 4-minute solo dance showcase across classical, hip-hop, contemporary, or fusion.",
+      "A solo dance showcase where performers take the auditorium stage with their own style, energy, and choreography.",
     category: "Cultural",
     subCategory: "Dance",
     taskLabel: "Task II · Cultural",
@@ -414,16 +370,16 @@ export const events: EventData[] = [
     requirements: "Pre-submitted MP3 audio track, permitted props only",
   },
   {
-    id: 18,
+    id: 16,
     slug: "exuberance",
     name: "Exuberance",
     description:
-      "High-voltage group choreography colliding in synchronized formations, dynamic energy, and thematic storytelling on the main stage.",
+      "A group dance showcase featuring energetic choreography, creative formations, and thematic storytelling on the main stage.",
     category: "Cultural",
     subCategory: "Dance",
     taskLabel: "Task II · Cultural",
     entryMode: "Team",
-    teamSizeHint: "Dance Troupe (4–16)",
+    teamSizeHint: "Dance Group (2–16)",
     date: "TBD",
     time: "TBD",
     venue: "BIT Auditorium",
@@ -437,34 +393,11 @@ export const events: EventData[] = [
     requirements: "Group audio track in MP3, team roster & props notice",
   },
   {
-    id: 19,
-    slug: "synced-showdown",
-    name: "Synced Showdown",
+    id: 17,
+    slug: "raat-unleash",
+    name: "Raat Unleash",
     description:
-      "A razor-sharp duo dance battle testing mirror-like chemistry, musicality, and duet choreography.",
-    category: "Cultural",
-    subCategory: "Dance",
-    taskLabel: "Task II · Cultural",
-    entryMode: "Duo",
-    teamSizeHint: "Dance Duo (2)",
-    date: "TBD",
-    time: "TBD",
-    venue: "BIT Auditorium",
-    expectedParticipants: "10 Duos",
-    highlights: [
-      "Dedicated duet showcase on the BIT Auditorium stage",
-      "Scored on coordination, chemistry, and transition fluidity",
-      "MP3 track sound-checked before performance order",
-    ],
-    status: "Planning",
-    requirements: "Partner registration & pre-verified MP3 audio file",
-  },
-  {
-    id: 20,
-    slug: "raag-unreleased",
-    name: "Raag Unreleased",
-    description:
-      "Step up to the mic for a 4-minute solo vocal spotlight across classical ragas, Bollywood melodies, indie acoustics, or soulful originals.",
+      "A solo singing performance giving vocalists the stage to showcase their talent across different musical styles.",
     category: "Cultural",
     subCategory: "Music",
     taskLabel: "Task II · Cultural",
@@ -483,11 +416,11 @@ export const events: EventData[] = [
     requirements: "Optional karaoke/backing track in MP3 prior to slot",
   },
   {
-    id: 21,
+    id: 18,
     slug: "fusion-fiesta",
     name: "Fusion Fiesta",
     description:
-      "Vocal ensembles and live bands unite harmonies, acoustic riffs, and eclectic arrangements in a battle of group musicality.",
+      "A group singing showcase where vocal ensembles bring together harmonies and diverse musical styles.",
     category: "Cultural",
     subCategory: "Music",
     taskLabel: "Task II · Cultural",
@@ -506,30 +439,7 @@ export const events: EventData[] = [
     requirements: "Personal instruments, stage plot / input count",
   },
   {
-    id: 22,
-    slug: "musical-marvel",
-    name: "Musical Marvel",
-    description:
-      "Pure instrumental mastery in a 6-minute spotlight—strings, percussion, keys, flutes, or electric virtuosity without lyrics.",
-    category: "Cultural",
-    subCategory: "Music",
-    taskLabel: "Task II · Cultural",
-    entryMode: "Solo",
-    teamSizeHint: "Solo Instrumentalist",
-    date: "TBD",
-    time: "6 Min Slot",
-    venue: "BIT Auditorium",
-    expectedParticipants: "10+ Musicians",
-    highlights: [
-      "6-minute showcase supporting acoustic & electronic instruments",
-      "Stage mics, DI connectivity, and power drops ready on stage",
-      "Participants perform on their own brought instruments",
-    ],
-    status: "Planning",
-    requirements: "Personal instrument & cable compatibility notice",
-  },
-  {
-    id: 23,
+    id: 19,
     slug: "ekanki",
     name: "Ekanki",
     description:
@@ -552,7 +462,7 @@ export const events: EventData[] = [
     requirements: "Script clearance, optional sound cue file, prop list",
   },
   {
-    id: 24,
+    id: 20,
     slug: "matargasthi",
     name: "Matargasthi (Stage & Mime)",
     description:
@@ -575,7 +485,7 @@ export const events: EventData[] = [
     requirements: "Stage furniture/prop list & sound cue sheet",
   },
   {
-    id: 25,
+    id: 21,
     slug: "hulchul",
     name: "Hulchul (Nukkad Natak)",
     description:
@@ -598,7 +508,7 @@ export const events: EventData[] = [
     requirements: "Unplugged props/instruments only, team verification",
   },
   {
-    id: 26,
+    id: 22,
     slug: "poetry",
     name: "Poetry",
     description:
@@ -621,7 +531,7 @@ export const events: EventData[] = [
     requirements: "Original piece ready for live recitation",
   },
   {
-    id: 27,
+    id: 23,
     slug: "kavi-sammelan",
     name: "Kavi Sammelan",
     description:
@@ -644,7 +554,7 @@ export const events: EventData[] = [
     requirements: "Original verses, participant ID confirmation",
   },
   {
-    id: 28,
+    id: 24,
     slug: "youth-parliament",
     name: "Youth Parliament",
     description:
@@ -667,7 +577,7 @@ export const events: EventData[] = [
     requirements: "Delegate portfolio brief & formal attire",
   },
   {
-    id: 29,
+    id: 25,
     slug: "fashion-insta",
     name: "Fashion Insta",
     description:
@@ -689,15 +599,17 @@ export const events: EventData[] = [
     status: "Planning",
     requirements: "Theme concept brief & runway music track",
   },
+
+  // ───────────────────────── TASK III · FUN & ARENA (9) ─────────────────────────
   {
-    id: 30,
+    id: 26,
     slug: "storytelling",
     name: "Storytelling",
     description:
       "Gather under open evening skies as voices spin gripping tales—folklore, fiction, personal journeys, or vivid imagination.",
-    category: "Cultural",
-    subCategory: "Literary",
-    taskLabel: "Task II · Cultural",
+    category: "Fun",
+    subCategory: "Arena",
+    taskLabel: "Task III · Arena",
     entryMode: "Solo",
     teamSizeHint: "Solo Storyteller",
     date: "TBD",
@@ -712,10 +624,31 @@ export const events: EventData[] = [
     status: "Planning",
     requirements: "Prepared or prompt-based narrative check-in",
   },
-
-  // ───────────────────────── TASK III · FUN & ARENA (8) ─────────────────────────
   {
-    id: 31,
+    id: 27,
+    slug: "campus-quest",
+    name: "Campus Quest",
+    description:
+      "A fun, high-energy QR-driven campus quest featuring riddles, hidden locations, and exciting challenges across BIT Patna.",
+    category: "Fun",
+    subCategory: "Arena",
+    taskLabel: "Task III · Arena",
+    entryMode: "Team",
+    teamSizeHint: "Team of 2–4 Explorers",
+    date: "TBD",
+    time: "TBD",
+    venue: "BIT Campus",
+    expectedParticipants: "100 Participants",
+    highlights: [
+      "Multi-stage QR trail mapped across iconic campus spots",
+      "Live digital checkpoint verification and leaderboard",
+      "Requires stamina, observation, and fast problem solving",
+    ],
+    status: "Planning",
+    requirements: "Charged smartphone with mobile data & QR scanner",
+  },
+  {
+    id: 28,
     slug: "speed-cubing",
     name: "Speed Cubing",
     description:
@@ -738,7 +671,7 @@ export const events: EventData[] = [
     requirements: "Competition cube & check-in at Open Arena",
   },
   {
-    id: 32,
+    id: 29,
     slug: "paint-ball",
     name: "Paint Ball",
     description:
@@ -761,7 +694,7 @@ export const events: EventData[] = [
     requirements: "Mandatory safety briefing & protective gear check",
   },
   {
-    id: 33,
+    id: 30,
     slug: "e-gaming",
     name: "E-Gaming",
     description:
@@ -784,7 +717,7 @@ export const events: EventData[] = [
     requirements: "Roster verification & optional personal peripherals",
   },
   {
-    id: 34,
+    id: 31,
     slug: "bgmi-blitz",
     name: "BGMI Blitz",
     description:
@@ -807,7 +740,7 @@ export const events: EventData[] = [
     requirements: "Updated BGMI client, squad device & headphones",
   },
   {
-    id: 35,
+    id: 32,
     slug: "legacy-of-valor",
     name: "Legacy of Valor",
     description:
@@ -830,7 +763,7 @@ export const events: EventData[] = [
     requirements: "Valid Riot ID roster & Discord/lobby readiness",
   },
   {
-    id: 36,
+    id: 33,
     slug: "battle-for-booyah",
     name: "Battle for Booyah",
     description:
@@ -853,30 +786,7 @@ export const events: EventData[] = [
     requirements: "Squad ID roster, charged mobile device & headset",
   },
   {
-    id: 37,
-    slug: "escape-room",
-    name: "Escape Room",
-    description:
-      "Race the ticking hourglass inside a locked mystery chamber—decode ciphers, unlock padlocks, and break free before time runs out.",
-    category: "Fun",
-    subCategory: "Arena",
-    taskLabel: "Task III · Arena",
-    entryMode: "Team",
-    teamSizeHint: "Team of 2–4 Sleuths",
-    date: "TBD",
-    time: "Timed Run",
-    venue: "SH-2",
-    expectedParticipants: "Timed Slots",
-    highlights: [
-      "Sequenced physical clues, combination locks & hidden props",
-      "Live countdown clock and limited emergency hint cards",
-      "Fastest clean escape time tops the Triwizard puzzle board",
-    ],
-    status: "Planning",
-    requirements: "On-time slot check-in at SH-2",
-  },
-  {
-    id: 38,
+    id: 34,
     slug: "creator-war",
     name: "Creator War",
     description:
