@@ -124,7 +124,6 @@ export const maraudersMapEvents: FestivalEvent[] = [
     registrationUrl: getEventBySlug("hackathon")?.externalRegistrationUrl,
   },
   { id: "robo-gladiators", name: "Robo Gladiators", category: "technical", status: "established", description: "Custom-built robotics competition.", venueId: "wizarding-labs" },
-  { id: "robo-soccer", name: "Robo Soccer", category: "technical", status: "established", description: "Robot-control football competition.", venueId: "wizarding-labs" },
   { id: "startup-sphere", name: "Startup Sphere", category: "technical", status: "established", description: "Innovation, entrepreneurship, and startup pitching.", venueId: "wizarding-labs" },
   { id: "cad-master", name: "CAD Master", category: "technical", status: "established", description: "CAD and 3D modelling challenge.", venueId: "wizarding-labs" },
   // Technical — proposed
@@ -137,23 +136,21 @@ export const maraudersMapEvents: FestivalEvent[] = [
   { id: "bgmi-blitz", name: "BGMI Blitz", category: "fun", status: "established", description: "Team-based BGMI competition.", venueId: "forbidden-grounds" },
   { id: "battle-for-booyah", name: "Battle for Booyah", category: "fun", status: "established", description: "Battle-royale survival competition.", venueId: "forbidden-grounds" },
   { id: "legacy-of-valor", name: "Legacy of Valor", category: "fun", status: "established", description: "Team-based competitive gaming.", venueId: "forbidden-grounds" },
-  { id: "paint-ball", name: "Paint Ball", category: "fun", status: "established", description: "Physical team battle.", venueId: "forbidden-grounds" },
-  { id: "escape-room", name: "Escape Room", category: "fun", status: "established", description: "Collaborative puzzle-solving challenge.", venueId: "forbidden-grounds" },
-  { id: "polaroid", name: "Polaroid", category: "fun", status: "established", description: "Casual photography and instant-photo experience.", venueId: "forbidden-grounds" },
-  { id: "stunt-bike-show", name: "Stunt Bike Show", category: "fun", status: "established", description: "Professional motorcycle stunt showcase.", venueId: "forbidden-grounds" },
+  { id: "e-gaming", name: "E-Gaming", category: "fun", status: "established", description: "Multi-title LAN gaming clash.", venueId: "forbidden-grounds" },
+  { id: "creator-war", name: "Creator War", category: "fun", status: "established", description: "Short-form content competition around a common theme.", venueId: "forbidden-grounds" },
   // Fun & E-sports — proposed
   { id: "night-market", name: "Night Market", category: "fun", status: "proposed", description: "Student stalls, mini-games, and club showcases.", venueId: "forbidden-grounds" },
-  { id: "creator-war", name: "Creator War", category: "fun", status: "proposed", description: "Short-form content competition around a common theme.", venueId: "forbidden-grounds" },
 
   // Cultural
   { id: "exuberance", name: "Exuberance", category: "cultural", status: "established", description: "Group dance performance.", venueId: "great-hall-of-arts" },
   { id: "solo-saga", name: "Solo Saga", category: "cultural", status: "established", description: "Solo dance performance.", venueId: "great-hall-of-arts" },
   { id: "fusion-fiesta", name: "Fusion Fiesta", category: "cultural", status: "established", description: "Group singing and multiple musical styles.", venueId: "great-hall-of-arts" },
-  { id: "musical-marvel", name: "Musical Marvel", category: "cultural", status: "established", description: "Instrumental music showcase.", venueId: "great-hall-of-arts" },
   { id: "ekanki", name: "Ekanki", category: "cultural", status: "established", description: "Theatre and storytelling.", venueId: "great-hall-of-arts" },
   { id: "hulchul", name: "Hulchul", category: "cultural", status: "established", description: "Nukkad/street performance.", venueId: "great-hall-of-arts" },
   { id: "fashion-insta", name: "Fashion Insta", category: "cultural", status: "established", description: "Fashion and stage-presentation showcase.", venueId: "great-hall-of-arts" },
   { id: "literary", name: "Literary", category: "cultural", status: "established", description: "Literary event focused on language, expression, and ideas.", venueId: "great-hall-of-arts" },
+  // Cultural — proposed
+  { id: "storytelling", name: "Storytelling", category: "cultural", status: "proposed", description: "Outdoor evening narratives and folklore.", venueId: "great-hall-of-arts" },
 ];
 
 export function getMapVenue(venueId: string) {
