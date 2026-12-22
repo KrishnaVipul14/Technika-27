@@ -15,10 +15,11 @@ type Details = { name: string; phone: string };
 
 const RegistrationContext = createContext<{
   data: RegistrationStatus | null;
+  signedOut: boolean;
   /** Name + phone saved at signup, used so paid events don't ask again. */
   contact: Details;
   register: (slug: string, details?: Details) => Promise<void>;
-}>({ data: null, contact: { name: "", phone: "" }, register: async () => {} });
+}>({ data: null, signedOut: false, contact: { name: "", phone: "" }, register: async () => {} });
 
 export function EventRegistrationProvider({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
@@ -92,7 +93,7 @@ function RegistrationSession({ userId, checkingAccount, defaultContact, children
   }
 
   return (
-    <RegistrationContext.Provider value={{ data, contact, register }}>
+    <RegistrationContext.Provider value={{ data, signedOut: !checkingAccount && !userId, contact, register }}>
       <div className={styles.registrationNotice}>
         {checkingAccount ? <p role="status">Checking your account…</p> : !userId ? (
           <p>
@@ -124,7 +125,7 @@ function RegistrationSession({ userId, checkingAccount, defaultContact, children
 const inr = (rupees: number) => `₹${rupees.toLocaleString("en-IN")}`;
 
 export function EventRegistration({ event }: { event: EventData }) {
-  const { data, contact, register } = useContext(RegistrationContext);
+  const { data, signedOut, contact, register } = useContext(RegistrationContext);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [form, setForm] = useState<Details | null>(null);
@@ -182,6 +183,13 @@ export function EventRegistration({ event }: { event: EventData }) {
           <span className={styles.seal} aria-hidden="true"><Flame size={19} /></span>
         </button>
       )}
+      {signedOut && !event.externalRegistrationUrl && (
+        <Link href="/login?next=/events" className={styles.registerLink} aria-label={`Sign in to register: ${event.name}`}>
+          Sign in to register
+          <span className={styles.seal} aria-hidden="true"><Flame size={19} /></span>
+        </Link>
+      )}
+      {data && !confirmed && fee === undefined && !event.externalRegistrationUrl && <span>Registration opening soon</span>}
       {form && !confirmed && (
         <form className={styles.payForm} onSubmit={submitForm}>
           <input

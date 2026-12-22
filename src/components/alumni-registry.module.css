@@ -3,7 +3,7 @@
 .preview {
   --registry-gold: #d8b778;
   --registry-wine: #642932;
-  --registry-ink: #39291e;
+  --registry-ink: #faf2e1;
   --paper: #ead9b4;
   --ink: var(--registry-ink);
   --bg: #1d0c12;
@@ -70,44 +70,44 @@
 .acceptancePaper,
 .legacyLedger {
   --fg: var(--registry-ink);
-  --fg-strong: #36271d;
-  --fg-muted: #57402e;
-  --fg-subtle: #785b41;
-  --fg-brand: #712f32;
+  --fg-strong: #faf2e1;
+  --fg-muted: #eadbc0;
+  --fg-subtle: #cdb48f;
+  --fg-brand: #f4cf8d;
   --surface-1: #fff8df80;
   --line: #a7835545;
-  --ring: #802e37;
+  --ring: #f4cf8d;
   border-color: #987142;
   transform-origin: center;
   box-shadow: inset 0 0 40px #80532236, 0 9px 30px #11060680;
 }
 .welcomePaper { padding: 32px 32px 25px; transform: rotate(-1.2deg); }
 .paperContent { position: relative; }
-.folio { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 15px; border-bottom: 1px solid #8e623d4a; color: #705033; font-family: var(--font-tasa-orbiter), sans-serif; font-size: 8px; letter-spacing: .12em; }
+.folio { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 15px; border-bottom: 1px solid #e6c99b4a; color: #cdb48f; font-family: var(--font-tasa-orbiter), sans-serif; font-size: 8px; letter-spacing: .12em; }
 .folio > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
 .folio > span:last-child { flex-shrink: 0; letter-spacing: .06em; }
-.letterStar { display: block; margin-top: 20px; color: #8e6333; text-align: center; font-family: var(--font-garamond), serif; font-size: 40px; line-height: 1; }
+.letterStar { display: block; margin-top: 20px; color: #cdb48f; text-align: center; font-family: var(--font-garamond), serif; font-size: 40px; line-height: 1; }
 .welcomePaper .letterKicker,
 .registrationPaper .letterKicker,
-.acceptancePaper .letterKicker { color: #785233; font-family: var(--font-tasa-orbiter), sans-serif; font-size: 9px; font-weight: 500; letter-spacing: .15em; line-height: 1.6; text-transform: uppercase; }
+.acceptancePaper .letterKicker { color: #cdb48f; font-family: var(--font-tasa-orbiter), sans-serif; font-size: 9px; font-weight: 500; letter-spacing: .15em; line-height: 1.6; text-transform: uppercase; }
 .welcomePaper .letterKicker { margin-top: 14px; text-align: center; }
 .welcomePaper h2 { margin: 9px 0 25px; text-align: center; font-size: clamp(30px, 2.8vw, 38px); line-height: 1.12; }
-.welcomePaper h2 em { color: #712f32; }
-.welcomePaper .paperContent > p:not(.letterKicker) { color: #503a29; font-family: var(--font-garamond), serif; font-size: 18px; line-height: 1.65; }
+.welcomePaper h2 em { color: #f4cf8d; }
+.welcomePaper .paperContent > p:not(.letterKicker) { color: #eadbc0; font-family: var(--font-garamond), serif; font-size: 18px; line-height: 1.65; }
 .welcomePaper .paperContent > p + p { margin-top: 15px; }
-.welcomePaper .paperContent > .salutation { margin-top: 0; margin-bottom: 12px; color: #632c2a; font-family: var(--font-handwriting), cursive; font-size: 27px; }
-.welcomePaper blockquote { margin: 24px 0 26px; padding: 17px 0 17px 18px; border-left: 2px solid #853e355c; color: #533825; font-family: var(--font-garamond), serif; font-size: 24px; line-height: 1.25; }
+.welcomePaper .paperContent > .salutation { margin-top: 0; margin-bottom: 12px; color: #f4cf8d; font-family: var(--font-handwriting), cursive; font-size: 27px; }
+.welcomePaper blockquote { margin: 24px 0 26px; padding: 17px 0 17px 18px; border-left: 2px solid #e6c99b5c; color: #eadbc0; font-family: var(--font-garamond), serif; font-size: 24px; line-height: 1.25; }
 .welcomePaper blockquote span,
 .welcomePaper blockquote em { display: block; }
 .signoff { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-top: 12px; }
 .signoff > div { display: grid; gap: 2px; }
-.signoff span { color: #62452f; font-family: var(--font-garamond), serif; font-size: 16px; }
-.signoff strong { color: #6d2d2a; font-family: var(--font-handwriting), cursive; font-size: 31px; font-weight: 500; line-height: 1.1; }
-.signoff small { margin-top: 5px; color: #76583c; font-size: 8px; letter-spacing: .04em; }
+.signoff span { color: #eadbc0; font-family: var(--font-garamond), serif; font-size: 16px; }
+.signoff strong { color: #f4cf8d; font-family: var(--font-handwriting), cursive; font-size: 31px; font-weight: 500; line-height: 1.1; }
+.signoff small { margin-top: 5px; color: #cdb48f; font-size: 8px; letter-spacing: .04em; }
 .signoff .seal > span { color: #e5b786; font-family: var(--font-harryp), serif; font-size: 34px; }
 .signoff .seal > small { margin-top: 3px; color: #e5b786; font-size: 8px; letter-spacing: .1em; }
 .welcomePaper :global(.ornament-divider) { margin: 25px 0 13px; }
-.pensieveLink { display: flex; min-height: 44px; justify-content: center; align-items: center; gap: 8px; color: #6d2d2a; font-size: 11px; }
+.pensieveLink { display: flex; min-height: 44px; justify-content: center; align-items: center; gap: 8px; color: #f4cf8d; font-size: 11px; }
 .pensieveLink:hover { text-decoration: underline; text-underline-offset: 4px; }
 .calendarNote { max-width: 360px; margin: 29px auto 0; padding: 15px 17px 10px; border-top: 1px solid #d7b47730; text-align: center; }
 .calendarNote > p { margin-bottom: 12px; color: #d8c096; font-family: var(--font-handwriting), cursive; font-size: 22px; }
@@ -127,32 +127,32 @@
 .rodTop { top: 0; }
 .rodBottom { bottom: 0; }
 .registrationPaper { padding: 30px 33px 26px; }
-.formHeading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; color: #8b643d; }
+.formHeading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; color: #cdb48f; }
 .formHeading h2 { margin-top: 6px; font-size: 40px; }
-.formHeading h2 em { color: #712f32; }
-.registrationPaper .formIntro { margin-top: 12px; color: #634c36; font-family: var(--font-garamond), serif; font-size: 16px; line-height: 1.55; }
-.profileMessage { display: flex; min-height: 59px; align-items: start; flex-wrap: wrap; gap: 7px; margin-top: 18px; padding: 12px 0; border-block: 1px solid #91693e38; color: #664a35; font-size: 11px; line-height: 1.55; }
+.formHeading h2 em { color: #f4cf8d; }
+.registrationPaper .formIntro { margin-top: 12px; color: #cdb48f; font-family: var(--font-garamond), serif; font-size: 16px; line-height: 1.55; }
+.profileMessage { display: flex; min-height: 59px; align-items: start; flex-wrap: wrap; gap: 7px; margin-top: 18px; padding: 12px 0; border-block: 1px solid #e6c99b38; color: #cdb48f; font-size: 11px; line-height: 1.55; }
 .profileMessage > svg { margin-top: 2px; }
 .profileMessage > span { flex: 1; min-width: 170px; }
-.profileMessage > button { display: inline-flex; min-height: 44px; align-items: center; gap: 5px; padding: 6px 9px; border: 1px solid #83543b55; color: #6d2d2a; background: #fff0c444; font-size: 11px; }
-.profileMessage > button:hover { background: #fff0c48c; }
+.profileMessage > button { display: inline-flex; min-height: 44px; align-items: center; gap: 5px; padding: 6px 9px; border: 1px solid #e6c99b55; color: #f4cf8d; background: #fff0c414; font-size: 11px; }
+.profileMessage > button:hover { background: #fff0c426; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 19px 17px; margin-block: 22px 24px; }
 .field { min-width: 0; }
 .fullField { grid-column: 1 / -1; }
 .fieldLabel { display: flex; justify-content: space-between; align-items: start; gap: 8px; margin-bottom: 8px; }
-.fieldLabel label { color: #513624; font-size: 10px; font-weight: 600; letter-spacing: .055em; }
-.fieldLabel small { display: inline-flex; align-items: center; gap: 4px; color: #76573b; font-size: 8px; line-height: 1.5; }
+.fieldLabel label { color: #eadbc0; font-size: 10px; font-weight: 600; letter-spacing: .055em; }
+.fieldLabel small { display: inline-flex; align-items: center; gap: 4px; color: #cdb48f; font-size: 8px; line-height: 1.5; }
 .field input,
-.field select { display: block; width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #956b414d; border-bottom-color: #91633788; border-radius: 2px; color: #39291e; background: #fff7dd69; box-shadow: inset 0 1px 4px #76562d0a; font-family: var(--font-garamond), serif; font-size: 16px; transition: border-color .2s, background-color .2s; }
-.field input::placeholder { color: #7c644b; opacity: 1; }
+.field select { display: block; width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #e6c99b4d; border-bottom-color: #e6c99b88; border-radius: 2px; color: #faf2e1; background: #fff7dd26; box-shadow: inset 0 1px 4px #76562d0a; font-family: var(--font-garamond), serif; font-size: 16px; transition: border-color .2s, background-color .2s; }
+.field input::placeholder { color: #cdb48f; opacity: 1; }
 .field input:hover:not(:disabled),
-.field select:hover:not(:disabled) { border-color: #8b5c3973; }
+.field select:hover:not(:disabled) { border-color: #e6c99b73; }
 .field input:focus-visible,
-.field select:focus-visible { border-color: #7b3035; outline: 2px solid #7b3035; outline-offset: 3px; background: #fff9e0c2; }
-.field input:read-only { color: #4e3a2a; background: #c9ab7533; }
+.field select:focus-visible { border-color: #f4cf8d; outline: 2px solid #f4cf8d; outline-offset: 3px; background: #fff9e026; }
+.field input:read-only { color: #faf2e1; background: #c9ab7533; }
 .field input:disabled,
-.field select:disabled { cursor: not-allowed; opacity: 1; color: #765f46; background: #ba965c22; }
-.registrationPaper .fieldHint { margin-top: 7px; color: #795b3f; font-size: 10px; line-height: 1.5; }
+.field select:disabled { cursor: not-allowed; opacity: 1; color: #cdb48f; background: #ba965c22; }
+.registrationPaper .fieldHint { margin-top: 7px; color: #cdb48f; font-size: 10px; line-height: 1.5; }
 .waxButton { display: flex; width: 100%; min-height: 66px; justify-content: space-between; align-items: center; gap: 13px; padding: 9px 17px 9px 12px; border: 1px solid #a56949; border-radius: 3px; color: #f1d6a4; background: linear-gradient(115deg, #7c333b, #52212b); box-shadow: inset 0 1px 0 #ce8f674d, 0 5px 12px #5b291c2e; }
 .waxButton > span:not(.seal) { flex: 1; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-align: center; }
 .waxButton:disabled { cursor: not-allowed; }
@@ -160,14 +160,14 @@
 .smallSeal { width: 43px; height: 43px; border-width: 2px; background: radial-gradient(circle at 30% 20%, #a75942, #813326 65%, #542022); }
 .smallSeal > span { font-family: var(--font-harryp), serif; font-size: 25px; }
 .smallSeal > small { margin-top: 1px; font-size: 7px; }
-.integrationNotice { display: flex; align-items: start; gap: 8px; margin-top: 15px; color: #785238; }
+.integrationNotice { display: flex; align-items: start; gap: 8px; margin-top: 15px; color: #cdb48f; }
 .integrationNotice > svg { margin-top: 3px; }
-.registrationPaper .integrationNotice p { color: #70513a; font-size: 10px; line-height: 1.6; }
+.registrationPaper .integrationNotice p { color: #cdb48f; font-size: 10px; line-height: 1.6; }
 .integrationNotice p + p { margin-top: 5px; }
-.previewButton { display: flex; width: 100%; min-height: 46px; justify-content: center; align-items: center; gap: 8px; margin-top: 19px; padding: 10px; border: 1px solid #88483859; border-radius: 2px; color: #742d32; background: transparent; font-size: 11px; transition: background-color .2s, border-color .2s; }
-.previewButton:hover:not(:disabled) { border-color: #773434; background: #913d2f0e; }
+.previewButton { display: flex; width: 100%; min-height: 46px; justify-content: center; align-items: center; gap: 8px; margin-top: 19px; padding: 10px; border: 1px solid #e6c99b59; border-radius: 2px; color: #f4cf8d; background: transparent; font-size: 11px; transition: background-color .2s, border-color .2s; }
+.previewButton:hover:not(:disabled) { border-color: #f4cf8d; background: #913d2f0e; }
 .previewButton:disabled { opacity: .6; }
-.registrationPaper .privacyNote { margin-top: 9px; color: #7a5d40; text-align: center; font-size: 9px; line-height: 1.6; }
+.registrationPaper .privacyNote { margin-top: 9px; color: #cdb48f; text-align: center; font-size: 9px; line-height: 1.6; }
 .deskFootnote { display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: 25px; padding-bottom: 4px; color: #c2a17b; text-align: center; font-family: var(--font-garamond), serif; font-size: 14px; font-style: italic; line-height: 1.5; }
 
 /* Candlelight is transform/opacity-only; no canvas, timers or particle dependency. */
@@ -201,7 +201,7 @@
 .acceptancePaper :global(.ornament-divider) { margin: 22px 0; }
 .acceptancePaper .letterKicker { text-align: center; }
 .acceptancePaper h2 { margin: 10px 0 26px; text-align: center; font-size: 45px; }
-.acceptancePaper h2 em { color: #712f32; }
+.acceptancePaper h2 em { color: #f4cf8d; }
 .preview .acceptancePaper > p:not(.letterKicker):not(.letterDisclaimer) { color: #543a28; font-family: var(--font-garamond), serif; font-size: 18px; line-height: 1.65; overflow-wrap: anywhere; }
 .preview .acceptancePaper > p + p { margin-top: 17px; }
 .preview .acceptancePaper > .salutation { font-family: var(--font-handwriting), cursive; font-size: 28px; }
